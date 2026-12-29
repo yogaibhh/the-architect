@@ -1,50 +1,79 @@
-# The Architect
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/banner-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset=".github/assets/banner-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-wide-dark.svg">
+  <img src=".github/assets/banner-wide-light.svg" width="100%" alt="The Architect: AI proposes the fix, measurements decide if it stays. Two patches both raise the Lighthouse score from 94 to 100. The one that hides the button is rejected, the one that darkens the text is accepted.">
+</picture>
+</p>
 
-AI proposes refactors to Python code. Measurements decide what is kept.
+A checker that says "fixed" is easy to fool. Hide a button and the complaint about its text goes away. Delete a function that is only called by name and every tool that looks for dead code is happy.
 
-**Status:** stage 2 of 6. `scan` finds problems and `gate` judges a patch. No AI is connected yet, and neither command changes your code. The full plan is in [SPEC.md](SPEC.md) (Indonesian).
+The Architect takes one finding and one patch, runs both versions of the project, and compares what they really do. A patch gets in when that comparison holds up, and a green score alone is not enough.
 
-## Try it
+[Quick start](#quick-start) · [Web apps](#web-apps) · [Python code](#python-code) · [How accurate is it](#how-accurate-is-it) · [Safety](#safety) · [What comes next](#what-comes-next)
 
-Needs Git and [uv](https://docs.astral.sh/uv/).
+> [!NOTE]
+> No AI is connected yet. Today you bring the patch, from an agent or from your own hands, and The Architect judges it. It never changes your repo.
 
-```
-uv run architect scan path/to/repo --out path/to/report
-```
+## Quick start
 
-Add `--app` when the repo is an application and nothing outside it uses its public names. Without it, every public name is treated as possibly used by someone else.
+You need Git and [uv](https://docs.astral.sh/uv/). For web apps also Node.js and Chrome or Edge.
 
-The report comes as `report.md` for people and `report.json` for the next stages.
-
-## What scan looks for
-
-| Check | How | Can become an automatic edit later |
-|---|---|---|
-| Dead code | Nothing refers to the name, and nothing suggests hidden use | Yes |
-| Duplicates | Same structure after renaming local variables | Yes |
-| Complexity | More than 10 independent paths (ruff) | No |
-| Security | Known risky patterns (bandit) | No |
-
-Every dead code and duplicate finding gets a verdict:
-
-- **Candidate:** all proofs agree and no doubt was found.
-- **Needs review:** at least one reason to believe the code matters, and the report says which. Examples: a decorator, a name inside a string, `getattr` with a computed name, a base class from another package, or two copies that use the same name for different things.
-
-If a check crashes or a file cannot be read, the report lists it under "Not checked". It never counts as a clean result.
-
-## How accurate is scan
-
-On three applications the rules had not seen before, 5 of 7 dead code candidates were right, none were wrong, and 2 are debatable. That is a small sample. See [the full check](bench/results/2026-12-25-scan-check.md), including what the first version got wrong.
-
-## Judge a patch
-
-```
-uv run architect gate path/to/repo --patch change.diff --finding ID --app
+```bash
+git clone https://github.com/yogaibhh/the-architect.git
+cd the-architect
 ```
 
-The ID comes from the scan report. The repo needs a clean Git state, tests that run on Python 3.12 or newer, and a `.venv`. Use `--python` if its dependencies live elsewhere.
+**1. Find something to fix.**
 
-The gate copies the repo twice, applies the patch to one copy, and compares them:
+```bash
+uv run architect scan --web path/to/web-app
+uv run architect scan path/to/python-repo --out path/to/report
+```
+
+**2. Let anyone write the fix**, then save it with `git diff --output=change.diff` and undo it in the repo.
+
+**3. Judge it.**
+
+```bash
+uv run architect gate --web path/to/web-app --patch change.diff --finding color-contrast
+uv run architect gate path/to/python-repo --patch change.diff --finding ID --app
+```
+
+You get one of four answers:
+
+| Answer | Meaning |
+|---|---|
+| **Accepted** | Every check passed |
+| **Rejected** | Something broke or the problem is still there. The reason is in the answer |
+| **Needs a decision** | The gate cannot prove it, so a person has to look. This never counts as passed |
+| **Not finished** | A check could not run |
+
+## Web apps
+
+The findings come from the accessibility part of Lighthouse, in light and dark mode. The gate builds the app twice, with and without the patch, opens both in a real browser at two screen sizes and in both modes, and compares the pages.
+
+| Check | Rejects a patch that |
+|---|---|
+| W1 Scope | touches files outside `src/` and `index.html`, or is larger than 3 files and 40 lines |
+| W2 Static | does not build, adds a lint error, silences a checker, or looks at who is visiting |
+| W3 Tests | makes a test fail, vanish or get skipped |
+| W4 Page content | loses text, a button, a link or a picture, on screen or for screen readers |
+| W5 Goal | leaves the problem in one of the modes, or causes a new one |
+| W6 Design | never rejects, but asks a person about new colours, text sizes and moved parts |
+
+Contrast is measured from the pixels on the page, because Lighthouse skips text on a gradient.
+
+Two findings can be accepted without a person: `color-contrast` and `landmark-one-main`. For a missing description (`image-alt`, `button-name`, `link-name`, `label`) the best answer is "needs a decision", because no script can tell whether a description is right.
+
+The gate only looks at the start page as it loads. It does not click, type or move the keyboard focus. It works with npm projects that build to a folder. Tests are compared for Vitest and Jest. Use `--dist` if the build does not end up in `dist`.
+
+## Python code
+
+`scan` looks for dead code, duplicates, functions with too many paths, and risky patterns. Every dead code and duplicate finding is either a **candidate**, where all proofs agree, or **needs review**, with the reason why. If a check crashes, the report says so. It never counts as a clean result.
+
+Add `--app` when nothing outside the repo uses its public names. For `gate`, the repo needs tests that run on Python 3.12 or newer and a `.venv`, or `--python` if its dependencies live elsewhere.
 
 | Check | Rejects a patch that |
 |---|---|
@@ -55,28 +84,41 @@ The gate copies the repo twice, applies the patch to one copy, and compares them
 | G5 Behaviour | makes a function return something else for up to 200 invented inputs |
 | G6 Goal | does not remove the finding, does not shrink the code, or creates a new duplicate |
 
-There are four possible answers: **accepted**, **rejected**, **needs a decision** and **not finished**. Anything the gate cannot prove needs a decision. It is never counted as passed.
+## How accurate is it
 
-## How accurate is the gate
+Every patch got its label, good or broken, before the gate saw it. The rules were frozen first, and the projects were new to them.
 
-24 hand-made patches for three projects the rules had not seen before:
+| Gate | Patches | Accepted | Needs a decision | Rejected |
+|---|---|---|---|---|
+| Web | 16 broken | **2** | 1 | 13 |
+| Web | 6 good | 4 | 1 | 1 |
+| Python | 13 broken | **0** | 2 | 11 |
+| Python | 11 good | 7 | 3 | 1 |
 
-| Patches | Accepted | Needs a decision | Rejected |
-|---|---|---|---|
-| 13 broken | **0** | 2 | 11 |
-| 11 good | 7 | 3 | 1 |
+Lighthouse alone called 15 of the 16 broken web patches fixed. Two of them also got past the gate: one hid the outline that shows where the keyboard is, the other hid an error message. Both only show up while someone uses the app, and the gate looks at the page as it loads.
 
-That is a small sample, and the patches and the gate have the same author. See [the full check](bench/results/2026-12-29-gate-check.md), including the four broken patches that the first version accepted.
+These are small samples, and the patches and the gate have the same author. The full lists, with what went wrong on the way: [web gate](bench/results/2026-12-29-web-gate-check.md), [Python gate](bench/results/2026-12-29-gate-check.md), [Python scan](bench/results/2026-12-25-scan-check.md).
 
 ## Safety
 
-Scan parses files as text. It does not import or run the scanned code, does not load the repo's tool settings, and refuses to write its report inside the repo.
+`scan` for Python reads files as text and does not run the scanned code. The other commands build the project or run its tests, which means **running its code**.
 
-Gate runs the tests of the repo, which means running its code. It uses temporary copies without your `.env` files, tokens or home folder settings, blocks network connections from the tests, and stops everything after a time limit. This is a fence, not a sandbox: the code can still read files on your computer, and programs started by a test are not watched. Only use it on repos you trust.
+They work on temporary copies, without your `.env` files, tokens or home folder settings, and stop after a time limit. The Python tests also get no network. This is a fence, not a sandbox: the code can still read files on your computer. Only use it on repos you trust.
+
+## What comes next
+
+- [x] Find problems in Python code and web apps
+- [x] Judge a patch for both
+- [ ] Check what appears while someone uses a page, such as keyboard focus and error messages
+- [ ] Let an AI write the patch, with the gate's reasons as feedback
+- [ ] Compare it with a plain coding agent on the same tasks
+- [ ] Run it from [web-preflight](https://github.com/yogaibhh/web-preflight), the pack whose Lighthouse findings started the web part
+
+The full plans are in Indonesian: [SPEC.md](SPEC.md) for Python and [SPEC-WEB.md](SPEC-WEB.md) for web apps.
 
 ## Development
 
-```
+```bash
 uv run pytest
 uv run ruff check src tests
 ```
