@@ -6,9 +6,10 @@ import ast
 
 import pytest
 
+from architect.core.verdict import Outcome
 from architect.features.gate.domain.behaviour import compare
 from architect.features.gate.domain.inputs import Unknown, make_inputs
-from architect.features.gate.domain.models import Baseline, Outcome, TestRun
+from architect.features.gate.domain.models import Baseline, TestRun
 from architect.features.gate.domain.structure import difference_outside, is_pure_removal, size_of
 from architect.features.gate.domain.tests import compare_tests, function_lines
 from architect.features.scan.domain.models import Location

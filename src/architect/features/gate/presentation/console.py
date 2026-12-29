@@ -5,7 +5,7 @@ from __future__ import annotations
 from rich.console import Console
 from rich.markup import escape
 
-from architect.features.gate.domain.models import Judgement, Outcome, Status
+from architect.core.verdict import Judgement, Outcome, Status
 from architect.features.scan.domain.models import Finding
 
 CHECKS = ("Scope", "Static", "Tests", "Public names", "Behaviour", "Goal")

@@ -9,7 +9,7 @@ import pytest
 import shop
 from shop import FILES, edit, make_patch
 
-from architect.features.gate.domain.models import Outcome, Status
+from architect.core.verdict import Outcome, Status
 from architect.features.gate.service import GateOptions, prepare
 
 PRICES, HOME, ABROAD, CACHE = "shop/prices.py", "shop/home.py", "shop/abroad.py", "shop/files.py"

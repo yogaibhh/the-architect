@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from architect.core.process import Completed, ToolError, run
-from architect.features.gate.data.workspace import RepoNotReady
+from architect.core.workspace import RepoNotReady
 
 
 class RunDied(ToolError):

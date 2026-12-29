@@ -12,9 +12,9 @@ from rich.console import Console
 
 from architect import __version__
 from architect.core.process import ToolError
-from architect.features.gate.data.run_log import default_log, record
-from architect.features.gate.data.workspace import temporary_folder
-from architect.features.gate.domain.models import Judgement, Status
+from architect.core.run_log import default_log, record
+from architect.core.verdict import Judgement, Status
+from architect.core.workspace import temporary_folder
 from architect.features.gate.presentation.console import show as show_judgement
 from architect.features.gate.service import GateOptions, prepare
 from architect.features.scan.presentation.console import show

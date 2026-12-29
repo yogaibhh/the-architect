@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from pathlib import PurePosixPath
 
-from architect.features.gate.domain.models import Change, CheckResult, FileChange, Outcome
+from architect.core.verdict import CheckResult, FileChange, Outcome
+from architect.features.gate.domain.models import Change
 from architect.features.gate.domain.structure import difference_outside, import_changes
 from architect.features.scan.data.source_tree import role_of
 from architect.features.scan.domain.models import Kind, Role

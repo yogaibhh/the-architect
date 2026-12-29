@@ -5,7 +5,8 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Mapping
 
-from architect.features.gate.domain.models import Baseline, Change, CheckResult, Outcome, TestRun
+from architect.core.verdict import CheckResult, Outcome
+from architect.features.gate.domain.models import Baseline, Change, TestRun
 from architect.features.gate.domain.structure import is_pure_removal
 from architect.features.scan.domain.models import Kind
 

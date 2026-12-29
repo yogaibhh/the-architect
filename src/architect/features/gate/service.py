@@ -8,28 +8,16 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from architect.core.process import ToolError, ToolTimeout
+from architect.core.verdict import CheckResult, Judgement, Outcome, Status, status_of
+from architect.core.workspace import PatchError, apply_patch, clean_commit, clone
 from architect.features.gate.data.api import check_api
 from architect.features.gate.data.behaviour import check_behaviour
 from architect.features.gate.data.sandbox import RunDied, Sandbox, check_python, find_python
 from architect.features.gate.data.static import check_static
 from architect.features.gate.data.test_runner import measure_baseline, run_tests
-from architect.features.gate.data.workspace import (
-    PatchError,
-    apply_patch,
-    clean_commit,
-    clone,
-    read_version,
-)
+from architect.features.gate.data.version import read_version
 from architect.features.gate.domain.goal import check_goal
-from architect.features.gate.domain.models import (
-    Baseline,
-    Change,
-    CheckResult,
-    Judgement,
-    Outcome,
-    Status,
-    Version,
-)
+from architect.features.gate.domain.models import Baseline, Change, Version
 from architect.features.gate.domain.scope import check_scope
 from architect.features.gate.domain.tests import check_evidence, compare_tests
 from architect.features.scan.domain.models import Finding, Kind, ScanReport
@@ -100,7 +88,7 @@ class Gate:
             checks.append(CheckResult("G1", "Scope", Outcome.REJECTED, (str(exc),)))
         except ToolError as exc:
             return Judgement(Status.NOT_FINISHED, tuple(checks), str(exc))
-        return Judgement(_status(checks), tuple(checks))
+        return Judgement(status_of(checks), tuple(checks))
 
     def _checks(self, change: Change, after: Path) -> list[Callable[[], CheckResult]]:
         return [
@@ -145,12 +133,3 @@ def prepare(repo: Path, folder: Path, options: GateOptions) -> Gate:
 
 def _scan(root: Path, options: GateOptions) -> ScanReport:
     return scan(root, is_app=options.is_app, kinds=_SCANNED)
-
-
-def _status(checks: list[CheckResult]) -> Status:
-    outcomes = {c.outcome for c in checks}
-    if Outcome.REJECTED in outcomes:
-        return Status.REJECTED
-    if Outcome.NEEDS_DECISION in outcomes:
-        return Status.NEEDS_DECISION
-    return Status.ACCEPTED

@@ -14,7 +14,7 @@ from shop import git, make_patch
 
 from architect.app.cli import main
 from architect.core.process import ToolError, ToolTimeout, run
-from architect.features.gate.domain.models import Status
+from architect.core.verdict import Status
 from architect.features.gate.service import GateOptions, prepare
 
 PYTHON = Path(sys.executable)
