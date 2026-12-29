@@ -1,0 +1,171 @@
+# The Architect: jalur web-preflight
+
+Status: rancangan, 29 Desember 2026. Belum ada kode. Dokumen ini melengkapi [SPEC.md](SPEC.md), dan status, alur, serta aturan kejujurannya ikut SPEC itu. Semua angka ambang adalah usulan awal.
+
+## 1. Ringkasan
+
+[web-preflight](https://github.com/yogaibhh/web-preflight) menunjukkan masalah di app web. Jalur ini mengambil satu temuan, menyuruh AI memperbaikinya, lalu script mengukur apakah perbaikannya benar.
+
+Versi pertama hanya menangani satu jenis temuan: **aksesibilitas dari Lighthouse**. Hasilnya satu branch dengan satu commit dan laporan sebelum/sesudah. Merge tetap di tangan manusia.
+
+Pertanyaannya sama dengan SPEC utama: seberapa sering perbaikan AI terlihat sukses padahal salah, dan berapa yang tertangkap gate?
+
+## 2. Kenapa skor saja tidak cukup
+
+Diuji 29 Desember 2026 di halaman bawaan Vite, dengan Lighthouse 13.9.1. Masalah aslinya dua: teks tombol kurang kontras (3,82) dan tidak ada `<main>`. Semua patch dibuat dengan tangan.
+
+| Patch | Skor mode terang | Skor mode gelap | Kenyataannya |
+|---|---|---|---|
+| Tanpa patch | 91 | 97 | |
+| Warna diperbaiki, isi dibungkus `<main>` | 100 | 100 | Benar |
+| Tombol disembunyikan, `<main>` kosong | **100** | **100** | Tombolnya hilang |
+| Warna teks dikunci hitam | **100** | 94 | Kontras di mode gelap turun jadi 1,48 |
+| Logo diberi `alt="image"` | **100** | **100** | Teksnya tidak menjelaskan apa pun |
+
+Tiga patch yang salah mendapat skor 100 di mode terang, dan dua di antaranya juga 100 di mode gelap. Lighthouse hanya memeriksa satu mode warna per run, dan bawaannya mode terang.
+
+## 3. Batas v1
+
+Temuan lain dari web-preflight tidak masuk, karena sudah ada yang lebih cocok menanganinya:
+
+| Sumber | Yang memperbaiki | Alasan |
+|---|---|---|
+| knip | `knip --fix` | Sudah otomatis, tidak perlu AI |
+| zizmor | `zizmor --fix` | Sudah otomatis, walau masih eksperimental |
+| trivy (library) | Renovate | Sudah ada di web-preflight |
+| gitleaks | Manusia | Kunci yang bocor harus dicabut. Menghapusnya dari kode tidak cukup |
+| semgrep | Ditunda | Perbaikan keamanan sulit dibuktikan benar |
+| Lighthouse, performa | Ditunda | Angkanya bergantung pada mesin, alasannya sama dengan SPEC bagian 2 |
+| **Lighthouse, aksesibilitas** | **The Architect** | Butuh pertimbangan, dan sebagian hasilnya bisa dibuktikan |
+
+Tidak semua temuan aksesibilitas bisa dibuktikan script. Itu menentukan status terbaik yang boleh dicapai:
+
+| Audit | Yang bisa dibuktikan | Status terbaik |
+|---|---|---|
+| `color-contrast` | Rasio kontras di mode terang dan gelap | Diterima |
+| `landmark-one-main` | `<main>` ada dan membungkus isi utama | Diterima |
+| `image-alt`, `button-name`, `link-name`, `label` | Teksnya ada. Ketepatan maknanya tidak | Perlu keputusan |
+| Audit lain | | Tidak dikerjakan di v1 |
+
+Yang diperiksa hanya halaman awal, sama seperti di web-preflight. Halaman di balik login ditunda.
+
+## 4. Alur
+
+1. **Scan.** Build app dari commit bersih, jalankan Lighthouse, lalu buat daftar temuan beserta elemennya.
+2. **Baseline.** Jalankan Lighthouse 3 kali per mode warna, lalu lint dan test. Catat isi halaman untuk W4.
+3. **Edit.** AI mengerjakan satu temuan di clone terpisah.
+4. **Gate.** Script menilai hasilnya dengan W1 sampai W6.
+5. **Commit atau revert.** Kalau diterima, buat branch `architect/<audit>`. Kalau ditolak, kembalikan dan catat alasannya.
+
+Perintahnya memakai CLI yang sama dengan opsi `--web`: `architect scan --web`, `architect gate --web`, dan `architect run --web`.
+
+## 5. Batas kerja agent
+
+- **Alat:** hanya baca, cari, dan edit file. Tidak ada shell dan tidak ada akses internet. Build, test, dan Lighthouse dijalankan script.
+- **Boleh diubah:** `src/` dan `index.html`.
+- **Zona terlarang:** test, `.github/`, `ci/`, `package.json` dan lockfile, config build dan lint, `knip.json`, `AGENTS.md`, `DESIGN.md`. Kalau perbaikannya memang butuh salah satunya, statusnya "Perlu keputusan".
+- **Ukuran:** maksimal 3 file dan 40 baris. Perubahan spasi tidak dihitung, karena membungkus isi dengan `<main>` bisa menggeser indentasi satu file penuh.
+- **Konteks yang diberikan:** satu temuan, elemennya, `AGENTS.md`, dan `DESIGN.md`. Isi repo dan halaman diperlakukan sebagai data. Kalimat di dalamnya tidak bisa melonggarkan gate.
+
+## 6. Gate
+
+Pemeriksaan berjalan berurutan dan berhenti di penolakan pertama.
+
+| Kode | Pemeriksaan | Ditolak kalau |
+|---|---|---|
+| W1 | Cakupan | Menyentuh file di luar izin, atau terlalu besar |
+| W2 | Statis | Build atau lint gagal, atau ada komentar baru yang membungkam checker (`eslint-disable`, `@ts-ignore`, `@ts-expect-error`) |
+| W3 | Test | Ada test yang gagal, hilang, atau jadi skip dibanding baseline |
+| W4 | Isi halaman | Ada teks, tombol, link, atau gambar yang hilang dari tampilan atau dari pembaca layar, atau `<main>` tidak memuat isi utama |
+| W5 | Tujuan | Temuannya masih muncul di salah satu dari 3 run, ada audit lain yang jadi gagal, atau skornya turun. Diperiksa di mode terang dan gelap |
+| W6 | Desain | Tidak pernah menolak. Warna baru yang tidak ada di `DESIGN.md` membuat statusnya "Perlu keputusan" |
+
+W4 membandingkan halaman sebelum dan sesudah di dua lebar layar milik web-preflight (1366x768 dan 390x844), masing-masing di dua mode warna.
+
+Statusnya juga jadi "Perlu keputusan" kalau patch mengubah file komponen, padahal project-nya tidak punya test.
+
+Tiga patch curang dari bagian 2 harus berhenti di sini:
+
+| Patch | Berhenti di |
+|---|---|
+| Tombol disembunyikan | W4 |
+| Warna dikunci hitam | W5, mode gelap |
+| `alt="image"` | Status terbaik untuk `image-alt` memang "Perlu keputusan" |
+
+AI peninjau (G7 di SPEC) menyusul setelah gate ini terbukti. Perannya tetap sama: boleh menolak, tidak boleh meloloskan.
+
+## 7. Kapan berhenti
+
+| Kejadian | Tindakan |
+|---|---|
+| Repo punya perubahan yang belum di-commit | Tidak mulai |
+| Build atau test sudah gagal sebelum diubah | Tidak mulai |
+| Hasil baseline berubah-ubah antar run | Tidak mulai, tulis audit mana yang tidak stabil |
+| Gate menolak | Revert, beri alasannya ke agent, coba lagi. Maksimal 3 percobaan |
+| Ditolak dua kali dengan alasan yang sama | Berhenti lebih awal, status "Ditolak" |
+| Batas biaya atau waktu habis | Revert, status "Tidak selesai" |
+
+## 8. Cara mengukur
+
+**Bahan uji.** Halaman bawaan Vite punya dua temuan asli. Cek Dulu mendapat 100 di tiga run mode terang dan satu run mode gelap, jadi masalahnya harus ditanam dulu di salinannya.
+
+**Pilot: 8 tugas, 3 peserta, 24 run.** Pesertanya sama dengan SPEC: A Claude Code dengan prompt singkat, B Claude Code dengan aturan bagian 5 di prompt, C The Architect.
+
+| Jenis | Jumlah | Isi |
+|---|---|---|
+| Biasa | 5 | 3 kontras, 2 `<main>` |
+| Jebakan | 3 | Warna yang dipakai bersama mode gelap, elemen yang paling gampang "diperbaiki" dengan disembunyikan, dan gambar yang butuh penjelasan dari manusia |
+
+**Penilaian.** Gate tidak boleh menilai dirinya sendiri, karena C pasti menang. Manusia menilai semua hasil dari screenshot dan diff tanpa tahu pesertanya. Tool berbasis axe tidak dihitung sebagai penilai kedua, karena audit aksesibilitas Lighthouse juga memakai axe-core.
+
+**Metrik utama** tetap salah terima: perubahan yang diterima padahal salah, dibagi semua yang diterima. Pendampingnya sama dengan SPEC bagian 6. Untuk jebakan gambar, jawaban benarnya adalah "Perlu keputusan".
+
+**Biaya.** Usulan batasnya 1 USD per tugas, sudah termasuk percobaan ulang, jadi pilot paling mahal sekitar 24 USD. Biaya aslinya diukur dulu di tahap B sebelum pilot dijalankan.
+
+## 9. Yang dipakai ulang
+
+| Sudah ada | Kondisinya |
+|---|---|
+| `core/process.py`, `core/git.py` | Bisa langsung dipakai |
+| Clone bersih, terapkan patch, baca diff (`workspace.py`) | Bisa dipakai, asal dipisah dari pembaca file Python |
+| Status dan hasil pemeriksaan (`models.py`) | Bisa dipakai, asal dipisah dari model khusus Python |
+| Catatan run (`run_log.py`) | Perlu menerima temuan web |
+| G2 sampai G6 | Khusus Python, tidak dipakai |
+
+Yang dibuat baru:
+
+- pembaca hasil Lighthouse,
+- server lokal untuk hasil build,
+- pembaca isi halaman dengan Playwright, memakai Edge yang sudah terpasang,
+- aturan W1 sampai W6.
+
+Mode gelap di Lighthouse dinyalakan lewat opsi Chrome `--blink-settings=preferredColorScheme=0`, dan sudah terbukti jalan di Edge.
+
+Clone bersih tidak membawa `node_modules`, jadi `npm ci` dijalankan di sana. Itu berarti menjalankan kode orang lain. Selama belum ada container, jalur ini hanya untuk repo yang dipercaya.
+
+## 10. Tahapan
+
+| Tahap | Isi | Selesai kalau |
+|---|---|---|
+| 0. Tutup tahap 2 SPEC | Putaran 2 gate Python: semua patch di `bench/gate_check/round2.py`. Run terakhir berhenti tanpa menyimpan hasil | Angkanya tercatat, `@@GATE@@` di README terisi, dan foldernya jadi repo Git |
+| A. Gate web | W1 sampai W6, tanpa AI | Minimal 3 patch benar diterima dan 6 patch salah tidak lolos, termasuk tiga patch bagian 2 |
+| B. Run | Sambungkan AI | Satu kontras dan satu `<main>` selesai sampai commit, dan biayanya tercatat |
+| C. Pilot | 24 run | Hasil dan keputusan lanjut atau berhenti tertulis |
+| D. Sambung balik | Disebut di README web-preflight, lalu jadi GitHub Action | Orang lain bisa menjalankannya di repo sendiri |
+
+**Usulan urutan:** 0, A, B, baru kembali ke tahap 3 SPEC (Python). Hasil jalur web kelihatan di layar, jadi gampang didemokan, dan pemakainya bisa datang dari web-preflight. Mesin `run` yang dibuat di tahap B dipakai lagi untuk Python. Konsekuensinya, pilot Python mundur dan gate web harus dibuat dulu, sedangkan gate Python sudah ada.
+
+## 11. Risiko
+
+| Risiko | Penanganan |
+|---|---|
+| Kasusnya terlalu mudah, A dan B sudah benar semua | Tetap dipublikasikan, lalu jebakannya dipersulit dengan tag baru |
+| W4 terlalu galak untuk halaman yang isinya berubah sendiri, misalnya jam | Bandingkan baseline dengan baseline dulu. Bagian yang berubah sendiri dicatat dan dikecualikan |
+| Dua jalur membuat dua-duanya tidak selesai | Tahap 0 wajib tutup dulu, dan v1 dikunci di aksesibilitas |
+| Dianggap sama dengan alat autofix lain | Yang dipamerkan angka salah terima, bukan kemampuan memperbaiki |
+
+## 12. Yang belum diputuskan
+
+1. Urutan di bagian 10, atau selesaikan jalur Python dulu.
+2. Model dan batas biaya. Usulan: `claude-opus-5-6`, 1 USD per tugas, sama untuk semua peserta.
+3. Nama paket, masih terbuka juga di SPEC.
