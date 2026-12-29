@@ -45,11 +45,11 @@ class Judgement:
 
     @property
     def reasons(self) -> tuple[str, ...]:
-        """Why the change was not simply accepted."""
+        """Why the change was not simply accepted, with what rejected it first."""
         if self.problem:
             return (self.problem,)
-        blocking = (Outcome.REJECTED, Outcome.NEEDS_DECISION)
-        return tuple(r for c in self.checks if c.outcome in blocking for r in c.reasons)
+        order = (Outcome.REJECTED, Outcome.NEEDS_DECISION)
+        return tuple(r for o in order for c in self.checks if c.outcome is o for r in c.reasons)
 
     @property
     def decided_by(self) -> str | None:

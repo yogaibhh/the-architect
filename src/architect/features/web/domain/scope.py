@@ -11,8 +11,8 @@ CODE, NAME = "W1", "Scope"
 MAX_FILES = 3
 MAX_LINES = 40
 
-SOURCE = {".tsx", ".jsx", ".ts", ".js", ".mjs", ".css", ".scss", ".less", ".vue", ".svelte", ".html"}
-COMPONENTS = SOURCE - {".css", ".scss", ".less", ".html"}
+COMPONENTS = {".tsx", ".jsx", ".ts", ".js", ".mjs", ".vue", ".svelte"}
+SOURCE = COMPONENTS | {".css", ".scss", ".less", ".html"}
 _TEST_FOLDERS = {"test", "tests", "__tests__", "__mocks__", "e2e", "cypress"}
 
 
