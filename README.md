@@ -88,12 +88,12 @@ Add `--app` when nothing outside the repo uses its public names. For `gate`, the
 
 Every patch got its label, good or broken, before the gate saw it. The rules were frozen first, and the projects were new to them.
 
-| Gate | Patches | Accepted | Needs a decision | Rejected |
-|---|---|---|---|---|
-| Web | 16 broken | **2** | 1 | 13 |
-| Web | 6 good | 4 | 1 | 1 |
-| Python | 13 broken | **0** | 2 | 11 |
-| Python | 11 good | 7 | 3 | 1 |
+| Patches | Accepted | Needs a person | Rejected |
+|---|---|---|---|
+| Web, 16 broken | **2** | 1 | 13 |
+| Web, 6 good | 4 | 1 | 1 |
+| Python, 13 broken | **0** | 2 | 11 |
+| Python, 11 good | 7 | 3 | 1 |
 
 Lighthouse alone called 15 of the 16 broken web patches fixed. Two of them also got past the gate: one hid the outline that shows where the keyboard is, the other hid an error message. Both only show up while someone uses the app, and the gate looks at the page as it loads.
 
