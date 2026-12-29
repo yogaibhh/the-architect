@@ -20,7 +20,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 
-from architect.features.gate.data.workspace import clone, temporary_folder
+from architect.core.workspace import clone, temporary_folder
 from architect.features.gate.service import GateOptions, prepare
 
 GOOD, BROKEN = "good", "broken"

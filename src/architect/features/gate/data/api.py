@@ -7,8 +7,9 @@ from pathlib import Path
 
 import griffe
 
+from architect.core.verdict import CheckResult, Outcome
 from architect.features.gate.data.sandbox import import_roots, module_name
-from architect.features.gate.domain.models import Change, CheckResult, Outcome
+from architect.features.gate.domain.models import Change
 from architect.features.gate.domain.names import lost_names
 
 CODE, NAME = "G4", "Public names"

@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from architect.features.gate.domain.models import Change, CheckResult, Outcome
+from architect.core.verdict import CheckResult, Outcome
+from architect.features.gate.domain.models import Change
 from architect.features.gate.domain.structure import size_of
 from architect.features.scan.domain.models import Finding, Kind, ScanReport, Verdict
 

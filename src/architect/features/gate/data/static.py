@@ -11,20 +11,14 @@ from collections import Counter
 from pathlib import Path
 
 from architect.core.process import ToolTimeout
+from architect.core.verdict import CheckResult, FileChange, Outcome
 from architect.features.gate.data.sandbox import (
     RunDied,
     Sandbox,
     module_name,
     require_local_modules,
 )
-from architect.features.gate.domain.models import (
-    Baseline,
-    Change,
-    CheckResult,
-    FileChange,
-    Outcome,
-    Version,
-)
+from architect.features.gate.domain.models import Baseline, Change, Version
 from architect.features.gate.domain.scope import is_new_test
 from architect.features.gate.domain.structure import names_of
 from architect.features.scan.data.lint_tools import run_ruff

@@ -13,9 +13,7 @@ from pathlib import Path
 
 from architect.core.git import SAFE_GIT, git_state
 from architect.core.process import ToolError, run, run_tool
-from architect.features.gate.domain.models import FileChange, Version
-from architect.features.scan.data.source_tree import load_tree
-from architect.features.scan.domain.models import Role
+from architect.core.verdict import FileChange
 
 _REGULAR = {"100644", "100755", "000000"}
 _HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+")
@@ -92,17 +90,6 @@ def read_changes(workspace: Path) -> tuple[FileChange, ...]:
             )
         )
     return tuple(changes)
-
-
-def read_version(workspace: Path) -> Version:
-    """Read the Python files that count as source."""
-    tree = load_tree(workspace)
-    source = tree.with_role(Role.SOURCE)
-    return Version(
-        texts={f.path: f.text for f in source},
-        trees={f.path: f.tree for f in source},
-        unreadable={s.what: s.reason for s in tree.skipped},
-    )
 
 
 def _numstat(text: str) -> dict[str, tuple[int, int]]:

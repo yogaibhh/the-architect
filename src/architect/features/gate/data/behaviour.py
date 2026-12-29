@@ -7,6 +7,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from architect.core.process import ToolTimeout
+from architect.core.verdict import CheckResult, Outcome
 from architect.features.gate.data.sandbox import Sandbox, module_name
 from architect.features.gate.domain.behaviour import (
     INPUTS,
@@ -16,7 +17,7 @@ from architect.features.gate.domain.behaviour import (
     compare,
 )
 from architect.features.gate.domain.inputs import Unknown, make_inputs
-from architect.features.gate.domain.models import Baseline, Change, CheckResult, Outcome
+from architect.features.gate.domain.models import Baseline, Change
 from architect.features.scan.domain.models import Kind
 
 CODE, NAME = "G5", "Behaviour"

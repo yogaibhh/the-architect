@@ -6,9 +6,20 @@ import hashlib
 import json
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Protocol
 
-from architect.features.gate.domain.models import Judgement
-from architect.features.scan.domain.models import Finding
+from architect.core.verdict import Judgement
+
+
+class Finding(Protocol):
+    """The part of a finding that identifies it."""
+
+    @property
+    def id(self) -> str: ...
+    @property
+    def kind(self) -> str: ...
+    @property
+    def symbol(self) -> str: ...
 
 
 def default_log() -> Path:
