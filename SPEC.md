@@ -1,6 +1,6 @@
 # The Architect: SPEC
 
-Status: draft 2, 25 Desember 2026. Tahap 1 (scan) selesai, tahap 2 belum dimulai. Semua angka ambang di dokumen ini adalah usulan awal.
+Status: draft 2, diperbarui 29 Desember 2026. Tahap 1 (scan) dan tahap 2 (gate) selesai. Jalur untuk app web ada di [SPEC-WEB.md](SPEC-WEB.md). Semua angka ambang di dokumen ini adalah usulan awal.
 
 ## 1. Ringkasan
 
@@ -231,7 +231,7 @@ Repo yang belum dipercaya baru boleh dijalankan setelah ada container.
 | Tahap | Isi | Selesai kalau |
 |---|---|---|
 | 1. Scan (selesai) | `architect scan` | Laporan pada 1 repo publik diperiksa manual, dan salah deteksinya dihitung. [Hasil](bench/results/2026-12-25-scan-check.md) |
-| 2. Gate | G1 sampai G6, tanpa AI | Patch rusak buatan tangan ditolak, patch bagus diterima |
+| 2. Gate (selesai) | G1 sampai G6, tanpa AI | Patch rusak buatan tangan ditolak, patch bagus diterima. [Hasil](bench/results/2026-12-29-gate-check.md) |
 | 3. Run | Plan, edit, AI peninjau, revert | Satu dead code dan satu duplikat selesai dari awal sampai commit |
 | 4. Pilot | 30 run | Hasil, biaya, dan keputusan lanjut atau berhenti tertulis |
 | 5. Perluas | 3 repo, 3 ulangan | Tabel hasil final |
