@@ -92,6 +92,13 @@ def read_changes(workspace: Path) -> tuple[FileChange, ...]:
     return tuple(changes)
 
 
+def read_diff(workspace: Path) -> str:
+    """The staged change without context, leaving out lines where only spaces changed."""
+    options = ["--no-renames", "--no-ext-diff", "--no-textconv", "--unified=0"]
+    spaces = ["--ignore-all-space", "--ignore-blank-lines"]
+    return run_tool([*SAFE_GIT, "diff", "--cached", *options, *spaces], cwd=workspace)
+
+
 def _numstat(text: str) -> dict[str, tuple[int, int]]:
     counts = {}
     for row in filter(None, text.split("\0")):

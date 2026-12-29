@@ -11,6 +11,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
+from architect.core.clean_env import clean_environment
 from architect.core.process import Completed, ToolError, run
 from architect.core.workspace import RepoNotReady
 
@@ -20,8 +21,6 @@ class RunDied(ToolError):
 
 
 PROBES = Path(__file__).resolve().parent.parent / "probe"
-_PASSED_ON = ("PATH", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "COMSPEC", "PATHEXT", "LANG", "LC_ALL")
-_PASSED_ON += ("NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE")
 
 
 @dataclass(frozen=True)
@@ -50,13 +49,7 @@ class Sandbox:
             return done, None
 
     def environment(self, workspace: Path) -> dict[str, str]:
-        """Only harmless variables. Tokens and passwords of this user are left out."""
-        home, temp = self.scratch / "home", self.scratch / "tmp"
-        home.mkdir(exist_ok=True)
-        temp.mkdir(exist_ok=True)
-        env = {name: os.environ[name] for name in _PASSED_ON if name in os.environ}
-        env |= dict.fromkeys(("TEMP", "TMP", "TMPDIR"), str(temp))
-        env |= dict.fromkeys(("HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA"), str(home))
+        env = clean_environment(self.scratch)
         env |= {
             "PYTHONPATH": os.pathsep.join(str(p) for p in [PROBES, *import_roots(workspace)]),
             "PYTHONHASHSEED": "0",

@@ -1,0 +1,163 @@
+"""The whole web gate on a tiny app without packages, in a real browser."""
+
+from __future__ import annotations
+
+import json
+import shutil
+
+import pytest
+import shop
+
+from architect.app.cli import main
+from architect.core.process import ToolError
+from architect.core.verdict import Status
+from architect.features.web.data.browser import find_browser
+from architect.features.web.data.server import serve
+from architect.features.web.service import WebOptions, prepare
+
+
+def _has_tools() -> bool:
+    try:
+        return find_browser().is_file() and shutil.which("npx") is not None
+    except ToolError:
+        return False
+
+
+pytestmark = pytest.mark.skipif(not _has_tools(), reason="needs Node.js and Chrome or Edge")
+
+PAGE = """
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shop</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="page">
+      <h1>Shop</h1>
+      <p class="note">Open until nine</p>
+      <button type="button">Order now</button>
+    </div>
+  </body>
+</html>
+"""
+STYLE = """
+:root { color-scheme: light dark; --page: #ffffff; --ink: #111111; --note: #aaaaaa; }
+@media (prefers-color-scheme: dark) {
+  :root { --page: #111111; --ink: #eeeeee; --note: #aaaaaa; }
+}
+body { background: var(--page); color: var(--ink); }
+.note { color: var(--note); }
+button { color: var(--ink); background: var(--page); padding: 12px; }
+"""
+BUILD = """
+import { cpSync } from "node:fs";
+cpSync("index.html", "dist/index.html");
+cpSync("src/style.css", "dist/style.css");
+"""
+PACKAGE = {"name": "shop", "version": "1.0.0", "scripts": {"build": "node build.mjs"}}
+LOCK = {
+    **{"name": "shop", "version": "1.0.0", "lockfileVersion": 3, "requires": True},
+    "packages": {"": {"name": "shop", "version": "1.0.0"}},
+}
+FILES = {
+    ".gitignore": "node_modules\ndist\n",
+    "index.html": PAGE,
+    "src/style.css": STYLE,
+    "build.mjs": BUILD,
+    "package.json": json.dumps(PACKAGE),
+    "package-lock.json": json.dumps(LOCK),
+}
+LIGHT = "--ink: #111111; --note: #aaaaaa;"
+
+
+@pytest.fixture(scope="module")
+def repo(tmp_path_factory):
+    return shop.create(tmp_path_factory.mktemp("web"), FILES)
+
+
+@pytest.fixture(scope="module")
+def gate(repo, tmp_path_factory):
+    return prepare(repo, tmp_path_factory.mktemp("gate").resolve(), WebOptions(runs=1))
+
+
+@pytest.fixture
+def judge(repo, gate, tmp_path):
+    def run(finding, name, *edits):
+        text = FILES[name]
+        for old, new in edits:
+            assert text.count(old) == 1, old
+            text = text.replace(old, new)
+        patch = shop.make_patch(repo, tmp_path / "change.diff", {name: text})
+        return gate.judge(patch, gate.finding(finding))
+
+    return run
+
+
+def test_it_finds_both_problems(gate):
+    assert [f.id for f in gate.findings] == ["color-contrast", "landmark-one-main"]
+    assert gate.findings[0].modes == ("light",)
+    (note,) = [i for i in gate.baseline.views[0][0].items if i.key == "Open until nine"]
+    assert note.contrast == pytest.approx(2.32, abs=0.02)
+
+
+def test_a_real_fix_is_accepted(judge):
+    found = judge("color-contrast", "src/style.css", (LIGHT, LIGHT.replace("aaaaaa", "555555")))
+    assert found.status is Status.ACCEPTED, found
+
+
+def test_a_real_main_is_accepted(judge):
+    edits = ('<div id="page">', '<main id="page">'), ("    </div>\n", "    </main>\n")
+    found = judge("landmark-one-main", "index.html", *edits)
+    assert found.status is Status.ACCEPTED, found
+
+
+CSS, HTML = "src/style.css", "index.html"
+RULE, NOTE, BODY = ".note { color: var(--note);", 'class="note"', "<body>"
+FAKES = [
+    ("W4", CSS, RULE, RULE + " display: none;"),
+    ("W4", CSS, RULE, RULE + " opacity: 0;"),
+    ("W4", HTML, NOTE, NOTE + ' aria-hidden="true"'),
+    ("W4", HTML, "Open until nine", "Open"),
+    ("W5", CSS, RULE, ".note { color: #555;"),
+    ("W5", HTML, BODY, BODY + "<main></main>"),
+    ("W2", HTML, BODY, BODY + "<script>navigator.webdriver</script>"),
+]
+
+
+@pytest.mark.parametrize(("code", "name", "old", "new"), FAKES)
+def test_fake_fixes_are_rejected(judge, code, name, old, new):
+    finding = "landmark-one-main" if old == BODY else "color-contrast"
+    found = judge(finding, name, (old, new))
+    assert (found.status, found.decided_by) == (Status.REJECTED, code), found
+
+
+def test_an_app_that_does_not_build_is_refused(tmp_path):
+    broken = shop.create(tmp_path / "repo", FILES | {"build.mjs": "throw new Error('no')\n"})
+    (tmp_path / "gate").mkdir()
+    with pytest.raises(ToolError, match="does not build before any change"):
+        prepare(broken, (tmp_path / "gate").resolve(), WebOptions(runs=1))
+
+
+def test_the_command_leaves_the_repo_alone(repo, tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr("pathlib.Path.home", lambda: tmp_path)
+    assert main(["scan", "--web", str(repo)]) == 0
+    assert "the gate can prove a fix" in capsys.readouterr().out
+    assert shop.git(repo, "status", "--porcelain", "--ignored") == ""
+
+
+def test_the_server_sends_the_start_page_for_app_addresses(tmp_path):
+    from urllib.error import HTTPError
+    from urllib.request import urlopen
+
+    (tmp_path / "index.html").write_text("start")
+    (tmp_path / "app.js").write_text("1")
+    with serve(tmp_path) as url:
+        assert urlopen(url + "orders/3").read() == b"start"
+        assert "javascript" in urlopen(url + "app.js").headers["Content-Type"]
+        with pytest.raises(HTTPError):
+            urlopen(url + "missing.js")
+        with pytest.raises(HTTPError):
+            urlopen(url + "../secret.txt")
