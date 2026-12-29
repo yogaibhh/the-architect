@@ -8,7 +8,7 @@ from contextlib import contextmanager
 from functools import cache
 from pathlib import Path
 
-from playwright.sync_api import Browser, Error, Page, Route, sync_playwright
+from playwright.sync_api import Browser, Error, Page, Request, Route, sync_playwright
 
 from architect.core.process import ToolError
 from architect.features.web.data.browser import find_browser
@@ -62,11 +62,15 @@ def open_page(browser: Browser, url: str, width: int, height: int, mode: Mode) -
         # The app must not reach other computers while the gate looks at it.
         context.route(lambda address: not address.startswith((url, "data:", "blob:")), _refuse)
         page = context.new_page()
+        lost: list[str] = []
+        page.on("requestfailed", lambda request: lost.extend(_refused(request, url)))
         page.goto(url, wait_until="load")
         page.add_style_tag(content=STILL)
         page.evaluate("() => document.fonts.ready.then(() => true)")
         page.wait_for_timeout(300)
         yield page
+        if lost:  # A half finished page would look like a broken patch, or hide one.
+            raise ToolError(f"the page did not load completely, {lost[0]} is missing")
     finally:
         context.close()
 
@@ -133,6 +137,11 @@ def _item(raw: dict) -> Item:
         contrast=round(contrast, 2) if contrast is not None else None,
         needed=3 if is_large else 4.5,
     )
+
+
+def _refused(request: Request, url: str) -> list[str]:
+    is_own = request.url.startswith(url) and "ERR_CONNECTION" in (request.failure or "")
+    return [request.url.removeprefix(url) or "the start page"] if is_own else []
 
 
 def _refuse(route: Route) -> None:

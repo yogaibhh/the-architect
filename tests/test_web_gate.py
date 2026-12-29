@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import json
 import shutil
+import socket
+from urllib.error import HTTPError
+from urllib.request import urlopen
 
 import pytest
 import shop
@@ -12,7 +15,9 @@ from architect.app.cli import main
 from architect.core.process import ToolError
 from architect.core.verdict import Status
 from architect.features.web.data.browser import find_browser
-from architect.features.web.data.server import serve
+from architect.features.web.data.page_reader import open_browser, open_page
+from architect.features.web.data.server import LocalServer, serve
+from architect.features.web.domain.models import Mode
 from architect.features.web.service import WebOptions, prepare
 
 
@@ -203,10 +208,32 @@ def test_the_command_leaves_the_repo_alone(repo, tmp_path, monkeypatch, capsys):
     assert shop.git(repo, "status", "--porcelain", "--ignored") == ""
 
 
-def test_the_server_sends_the_start_page_for_app_addresses(tmp_path):
-    from urllib.error import HTTPError
-    from urllib.request import urlopen
+def test_many_connections_can_wait_for_the_server():
+    server = LocalServer(("127.0.0.1", 0), None)  # It has not answered anyone yet.
+    waiting = []
+    try:
+        for _ in range(40):
+            waiting.append(socket.create_connection(server.server_address, timeout=5))
+    finally:
+        for connection in waiting:
+            connection.close()
+        server.server_close()
 
+
+def test_a_half_loaded_page_is_not_judged(tmp_path):
+    (tmp_path / "index.html").write_text("start")
+    message = "did not load completely, late.js is missing"
+    with (
+        open_browser() as browser,
+        serve(tmp_path) as url,
+        pytest.raises(ToolError, match=message),
+        open_page(browser, url, 390, 844, Mode.LIGHT) as page,
+    ):
+        page.route("**/late.js", lambda route: route.abort("connectionrefused"))
+        page.evaluate("() => fetch('late.js').catch(() => null)")
+
+
+def test_the_server_sends_the_start_page_for_app_addresses(tmp_path):
     (tmp_path / "index.html").write_text("start")
     (tmp_path / "app.js").write_text("1")
     with serve(tmp_path) as url:
