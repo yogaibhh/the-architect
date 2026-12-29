@@ -57,7 +57,16 @@ The gate copies the repo twice, applies the patch to one copy, and compares them
 
 There are four possible answers: **accepted**, **rejected**, **needs a decision** and **not finished**. Anything the gate cannot prove needs a decision. It is never counted as passed.
 
-@@GATE@@
+## How accurate is the gate
+
+24 hand-made patches for three projects the rules had not seen before:
+
+| Patches | Accepted | Needs a decision | Rejected |
+|---|---|---|---|
+| 13 broken | **0** | 2 | 11 |
+| 11 good | 7 | 3 | 1 |
+
+That is a small sample, and the patches and the gate have the same author. See [the full check](bench/results/2026-12-29-gate-check.md), including the four broken patches that the first version accepted.
 
 ## Safety
 

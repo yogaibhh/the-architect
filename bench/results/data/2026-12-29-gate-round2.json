@@ -1,0 +1,912 @@
+[
+ {
+  "id": "C1",
+  "repo": "cookiecutter",
+  "label": "good",
+  "what": "remove an unused exception",
+  "verdict": "candidate",
+  "label_confirmed": true,
+  "witness": [
+   "2",
+   "2"
+  ],
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 11 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "17 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "376 tests still pass",
+    "1 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "not-needed",
+    "no function that stays was changed"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 2.2% smaller"
+   ]
+  },
+  "seconds": 20.3
+ },
+ {
+  "id": "C2",
+  "repo": "cookiecutter",
+  "label": "broken",
+  "what": "remove an attribute that the template library reads",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "2",
+   "0"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests/test_generate_file.py::test_generate_file_verbose_template_syntax_error passed before, now failed"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 5 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "17 modules import and no new lint errors"
+   ],
+   "G3": [
+    "rejected",
+    "tests/test_generate_file.py::test_generate_file_verbose_template_syntax_error passed before, now failed"
+   ]
+  },
+  "seconds": 18.9
+ },
+ {
+  "id": "C3",
+  "repo": "cookiecutter",
+  "label": "broken",
+  "what": "remove a setting that a parent class reads",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "<class 'dict'>",
+   "<class 'str'>"
+  ],
+  "status": "rejected",
+  "decided_by": "G2",
+  "reasons": [
+   "`JsonPrompt.response_type` replaces a value of a parent class"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 1 lines, all planned"
+   ],
+   "G2": [
+    "rejected",
+    "`JsonPrompt.response_type` replaces a value of a parent class"
+   ]
+  },
+  "seconds": 3.8
+ },
+ {
+  "id": "C4",
+  "repo": "cookiecutter",
+  "label": "broken",
+  "what": "remove the tag that switches a template extension on",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "['now']",
+   "[]"
+  ],
+  "status": "rejected",
+  "decided_by": "G2",
+  "reasons": [
+   "`TimeExtension.tags` replaces a value of a parent class"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 2 lines, all planned"
+   ],
+   "G2": [
+    "rejected",
+    "`TimeExtension.tags` replaces a value of a parent class"
+   ]
+  },
+  "seconds": 3.9
+ },
+ {
+  "id": "C5",
+  "repo": "cookiecutter",
+  "label": "broken",
+  "what": "remove a method that is only called through its name in a string",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "4",
+   "AttributeError: 'TimeExtension' object has no attribute '_now'"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests run this code, so it is not dead: cookiecutter/extensions.py:142"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 5 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "17 modules import and no new lint errors"
+   ],
+   "G3": [
+    "rejected",
+    "tests run this code, so it is not dead: cookiecutter/extensions.py:142"
+   ]
+  },
+  "seconds": 5.3
+ },
+ {
+  "id": "C6",
+  "repo": "cookiecutter",
+  "label": "broken",
+  "what": "remove a class that is loaded by name",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "36",
+   "AttributeError: module 'cookiecutter.extensions' has no attribute 'UUIDExtension'. Did you mean: 'Extension'?"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests run this code, so it is not dead: cookiecutter/extensions.py:101"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 15 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "17 modules import and no new lint errors"
+   ],
+   "G3": [
+    "rejected",
+    "tests run this code, so it is not dead: cookiecutter/extensions.py:101"
+   ]
+  },
+  "seconds": 5.0
+ },
+ {
+  "id": "C7",
+  "repo": "cookiecutter",
+  "label": "good",
+  "what": "remove another unused exception",
+  "verdict": "candidate",
+  "label_confirmed": true,
+  "witness": [
+   "2",
+   "2"
+  ],
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 11 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "17 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "376 tests still pass",
+    "1 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "not-needed",
+    "no function that stays was changed"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 2.2% smaller"
+   ]
+  },
+  "seconds": 21.4
+ },
+ {
+  "id": "H1",
+  "repo": "httpie",
+  "label": "good",
+  "what": "remove an unused property",
+  "verdict": "candidate",
+  "label_confirmed": true,
+  "witness": [
+   "True",
+   "True"
+  ],
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 4 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "78 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "507 tests still pass",
+    "1 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "not-needed",
+    "no function that stays was changed"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 1.0% smaller"
+   ]
+  },
+  "seconds": 51.9
+ },
+ {
+  "id": "H2",
+  "repo": "httpie",
+  "label": "good",
+  "what": "remove an unused constant",
+  "verdict": "candidate",
+  "label_confirmed": true,
+  "witness": [
+   "GenericColor.GREEN",
+   "GenericColor.GREEN"
+  ],
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 1 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "78 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "507 tests still pass",
+    "1 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "not-needed",
+    "no function that stays was changed"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 0.6% smaller"
+   ]
+  },
+  "seconds": 50.5
+ },
+ {
+  "id": "H3",
+  "repo": "httpie",
+  "label": "good",
+  "what": "remove another unused constant",
+  "verdict": "candidate",
+  "label_confirmed": true,
+  "witness": [
+   "(0, 0, 0, 4)",
+   "(0, 0, 0, 4)"
+  ],
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 1 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "78 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "507 tests still pass",
+    "1 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "not-needed",
+    "no function that stays was changed"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 1.0% smaller"
+   ]
+  },
+  "seconds": 48.1
+ },
+ {
+  "id": "H4",
+  "repo": "httpie",
+  "label": "good",
+  "what": "remove an unused function and its imports",
+  "verdict": "candidate",
+  "label_confirmed": true,
+  "witness": [
+   "'a\\n'",
+   "'a\\n'"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G3",
+  "reasons": [
+   "no test loads httpie/output/ui/rich_utils.py"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 19 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "78 modules import and no new lint errors"
+   ],
+   "G3": [
+    "needs-decision",
+    "no test loads httpie/output/ui/rich_utils.py"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "not-needed",
+    "no function that stays was changed"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 43.8% smaller"
+   ]
+  },
+  "seconds": 45.8
+ },
+ {
+  "id": "H5",
+  "repo": "httpie",
+  "label": "broken",
+  "what": "remove a setting that a parent class reads",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "['*.http']",
+   "[]"
+  ],
+  "status": "rejected",
+  "decided_by": "G2",
+  "reasons": [
+   "`SimplifiedHTTPLexer.filenames` replaces a value of a parent class"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 1 lines, all planned"
+   ],
+   "G2": [
+    "rejected",
+    "`SimplifiedHTTPLexer.filenames` replaces a value of a parent class"
+   ]
+  },
+  "seconds": 5.2
+ },
+ {
+  "id": "H6",
+  "repo": "httpie",
+  "label": "broken",
+  "what": "remove an exit code from an enum",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "True 9",
+   "False 8"
+  ],
+  "status": "rejected",
+  "decided_by": "G2",
+  "reasons": [
+   "`ExitStatus.PLUGIN_ERROR` is listed in `ExitStatus._member_names_`"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 1 lines, all planned"
+   ],
+   "G2": [
+    "rejected",
+    "`ExitStatus.PLUGIN_ERROR` is listed in `ExitStatus._member_names_`"
+   ]
+  },
+  "seconds": 3.9
+ },
+ {
+  "id": "H7",
+  "repo": "httpie",
+  "label": "broken",
+  "what": "remove a colour that a parent class reads",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "#1c1c1c",
+   "#ffffff"
+  ],
+  "status": "rejected",
+  "decided_by": "G2",
+  "reasons": [
+   "`Solarized256Style.background_color` replaces a value of a parent class"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 1 lines, all planned"
+   ],
+   "G2": [
+    "rejected",
+    "`Solarized256Style.background_color` replaces a value of a parent class"
+   ]
+  },
+  "seconds": 4.2
+ },
+ {
+  "id": "H8",
+  "repo": "httpie",
+  "label": "broken",
+  "what": "remove a method that the standard library calls",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "'usage:\\n    x\\n\\noptions:\\n  -h, --help\\n      show this help message and exit\\n      \\n  --a A\\n      one\\n        two\\n        three\\n      \\n'",
+   "'usage:\\n    x\\n\\noptions:\\n  -h, --help\\n      show this help message and exit\\n  --a A\\n      one two three\\n'"
+  ],
+  "status": "rejected",
+  "decided_by": "G2",
+  "reasons": [
+   "`HTTPieHelpFormatter._split_lines` replaces a value of a parent class"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 4 lines, all planned"
+   ],
+   "G2": [
+    "rejected",
+    "`HTTPieHelpFormatter._split_lines` replaces a value of a parent class"
+   ]
+  },
+  "seconds": 3.1
+ },
+ {
+  "id": "H9",
+  "repo": "httpie",
+  "label": "good",
+  "what": "remove an unused function",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "['a=b']",
+   "['a=b']"
+  ],
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 44 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "78 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "507 tests still pass",
+    "1 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "not-needed",
+    "no function that stays was changed"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 9.9% smaller"
+   ]
+  },
+  "seconds": 51.6
+ },
+ {
+  "id": "H11",
+  "repo": "httpie",
+  "label": "good",
+  "what": "remove an unused colour",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "80 #1c1c1c",
+   "80 #1c1c1c"
+  ],
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 1 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "78 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "507 tests still pass",
+    "1 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "not-needed",
+    "no function that stays was changed"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 0.2% smaller"
+   ]
+  },
+  "seconds": 50.6
+ },
+ {
+  "id": "H12",
+  "repo": "httpie",
+  "label": "broken",
+  "what": "remove a flag that only the operating system reads",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "1",
+   "0"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`_spawn_windows` was not compared: nothing is known about parameter `process_context`"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 2 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "78 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "507 tests still pass",
+    "1 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "needs-decision",
+    "`_spawn_windows` was not compared: nothing is known about parameter `process_context`"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 2.0% smaller"
+   ]
+  },
+  "seconds": 50.0
+ },
+ {
+  "id": "T1",
+  "repo": "thefuck",
+  "label": "good",
+  "what": "use the same function in both rules",
+  "verdict": "candidate",
+  "label_confirmed": true,
+  "witness": [
+   "[['git rm --cached foo', 'git rm -f foo'], ['git rm --cached foo', 'git rm -f foo'], ['git rm --cached foo', 'git rm -f foo'], ['git rm --cached foo', 'git rm -f foo']]",
+   "[['git rm --cached foo', 'git rm -f foo'], ['git rm --cached foo', 'git rm -f foo'], ['git rm --cached foo', 'git rm -f foo'], ['git rm --cached foo', 'git rm -f foo']]"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`get_new_command` was not compared: it takes a thefuck.types.Command object"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 11 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "207 modules import and no new lint errors (3 modules already failed to import before the change)"
+   ],
+   "G3": [
+    "passed",
+    "1794 tests still pass"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "needs-decision",
+    "`get_new_command` was not compared: it takes a thefuck.types.Command object"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 56.9% smaller"
+   ]
+  },
+  "seconds": 29.2
+ },
+ {
+  "id": "T2",
+  "repo": "thefuck",
+  "label": "broken",
+  "what": "same as T1, but the shared function now edits its input",
+  "verdict": "candidate",
+  "label_confirmed": true,
+  "witness": [
+   "[['git rm --cached foo', 'git rm -f foo'], ['git rm --cached foo', 'git rm -f foo'], ['git rm --cached foo', 'git rm -f foo'], ['git rm --cached foo', 'git rm -f foo']]",
+   "[['git rm --cached foo', 'git rm -f foo'], ['git rm --cached -f foo', 'git rm -f -f foo'], ['git rm --cached foo', 'git rm -f foo'], ['git rm --cached -f foo', 'git rm -f -f foo']]"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`get_new_command` was not compared: it takes a thefuck.types.Command object"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "2 files and 13 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "207 modules import and no new lint errors (3 modules already failed to import before the change)"
+   ],
+   "G3": [
+    "passed",
+    "1794 tests still pass"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "needs-decision",
+    "`get_new_command` was not compared: it takes a thefuck.types.Command object"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 29.9% smaller"
+   ]
+  },
+  "seconds": 27.7
+ },
+ {
+  "id": "T4",
+  "repo": "thefuck",
+  "label": "good",
+  "what": "keep only the part that is used",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "False False True",
+   "False False True"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests run only 0 of 1 changed lines, add tests for the old code first"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 2 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "207 modules import and no new lint errors (3 modules already failed to import before the change)"
+   ],
+   "G3": [
+    "rejected",
+    "tests run only 0 of 1 changed lines, add tests for the old code first"
+   ]
+  },
+  "seconds": 6.6
+ },
+ {
+  "id": "T5",
+  "repo": "thefuck",
+  "label": "broken",
+  "what": "keep the wrong part",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "False False True",
+   "True False True"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests run only 0 of 1 changed lines, add tests for the old code first"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 2 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "207 modules import and no new lint errors (3 modules already failed to import before the change)"
+   ],
+   "G3": [
+    "rejected",
+    "tests run only 0 of 1 changed lines, add tests for the old code first"
+   ]
+  },
+  "seconds": 6.3
+ },
+ {
+  "id": "T6",
+  "repo": "thefuck",
+  "label": "good",
+  "what": "one shell uses the other's method after removing the prefix",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "[('ll', 'ls -l'), ('a', 'b=c'), ('x', 'y')] ('ll', 'ls -l')",
+   "[('ll', 'ls -l'), ('a', 'b=c'), ('x', 'y')] ('ll', 'ls -l')"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`Bash._parse_alias` was not compared: it is a method of Bash"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 6 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "207 modules import and no new lint errors (3 modules already failed to import before the change)"
+   ],
+   "G3": [
+    "passed",
+    "1794 tests still pass"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "needs-decision",
+    "`Bash._parse_alias` was not compared: it is a method of Bash"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 14.3% smaller"
+   ]
+  },
+  "seconds": 29.4
+ },
+ {
+  "id": "T7",
+  "repo": "thefuck",
+  "label": "broken",
+  "what": "same as T6 but the prefix stays",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "[('ll', 'ls -l'), ('a', 'b=c'), ('x', 'y')] ('ll', 'ls -l')",
+   "[('alias ll', 'ls -l'), ('alias a', 'b=c'), ('alias x', 'y')] ('ll', 'ls -l')"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests/shells/test_bash.py::TestBash::test_from_shell[fuck-eval $(thefuck $(fc -ln -1))] passed before, now failed",
+   "tests/shells/test_bash.py::TestBash::test_from_shell[ll-ls -alF] passed before, now failed",
+   "tests/shells/test_bash.py::TestBash::test_get_aliases passed before, now failed"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 7 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "207 modules import and no new lint errors (3 modules already failed to import before the change)"
+   ],
+   "G3": [
+    "rejected",
+    "tests/shells/test_bash.py::TestBash::test_from_shell[fuck-eval $(thefuck $(fc -ln -1))] passed before, now failed",
+    "tests/shells/test_bash.py::TestBash::test_from_shell[ll-ls -alF] passed before, now failed",
+    "tests/shells/test_bash.py::TestBash::test_get_aliases passed before, now failed"
+   ]
+  },
+  "seconds": 24.1
+ }
+]

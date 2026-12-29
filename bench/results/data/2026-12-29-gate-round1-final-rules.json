@@ -1,0 +1,1136 @@
+[
+ {
+  "id": "B1",
+  "repo": "boltons",
+  "label": "good",
+  "what": "remove one of two assignments to an attribute that nothing reads",
+  "verdict": "candidate",
+  "label_confirmed": true,
+  "witness": [
+   "[[{'n': 3}, {'n': 4}, {'n': 5}, {'n': 6}, {'n': 7}, {'n': 8}], [{'n': 5}, {'n': 6}, {'n': 7}, {'n': 8}], [{'n': 7}, {'n': 8}]]",
+   "[[{'n': 3}, {'n': 4}, {'n': 5}, {'n': 6}, {'n': 7}, {'n': 8}], [{'n': 5}, {'n': 6}, {'n': 7}, {'n': 8}], [{'n': 7}, {'n': 8}]]"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`JSONLIterator._init_rel_seek` was not compared: it is a method of JSONLIterator"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 1 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "30 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "619 tests still pass",
+    "1 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared and signatures match"
+   ],
+   "G5": [
+    "needs-decision",
+    "`JSONLIterator._init_rel_seek` was not compared: it is a method of JSONLIterator"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 0.8% smaller"
+   ]
+  },
+  "seconds": 56.6
+ },
+ {
+  "id": "B2",
+  "repo": "boltons",
+  "label": "broken",
+  "what": "remove the assignment and the call above it, which skips half lines",
+  "verdict": "candidate",
+  "label_confirmed": true,
+  "witness": [
+   "[[{'n': 3}, {'n': 4}, {'n': 5}, {'n': 6}, {'n': 7}, {'n': 8}], [{'n': 5}, {'n': 6}, {'n': 7}, {'n': 8}], [{'n': 7}, {'n': 8}]]",
+   "json.decoder.JSONDecodeError: Extra data: line 1 column 2 (char 1)"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests/test_jsonutils.py::test_jsonl_iterator_mid_last_line_seek_terminates passed before, now failed",
+   "tests/test_jsonutils.py::test_jsonl_iterator_rel_seek_negative passed before, now failed",
+   "tests/test_jsonutils.py::test_jsonl_relative_seek_binary_matches_text passed before, now failed"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 2 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "30 modules import and no new lint errors"
+   ],
+   "G3": [
+    "rejected",
+    "tests/test_jsonutils.py::test_jsonl_iterator_mid_last_line_seek_terminates passed before, now failed",
+    "tests/test_jsonutils.py::test_jsonl_iterator_rel_seek_negative passed before, now failed",
+    "tests/test_jsonutils.py::test_jsonl_relative_seek_binary_matches_text passed before, now failed"
+   ]
+  },
+  "seconds": 26.9
+ },
+ {
+  "id": "B3",
+  "repo": "boltons",
+  "label": "good",
+  "what": "one helper calls the other",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "False True True complement(complement({1, 3})) TypeError complement({2})",
+   "False True True complement(complement({1, 3})) TypeError complement({2})"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`_norm_args_typeerror` was not compared: it takes a boltons.setutils._ComplementSet object",
+   "`_norm_args_notimplemented` was not compared: it takes a boltons.setutils._ComplementSet object"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 27 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "30 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "619 tests still pass",
+    "1 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared and signatures match"
+   ],
+   "G5": [
+    "needs-decision",
+    "`_norm_args_typeerror` was not compared: it takes a boltons.setutils._ComplementSet object",
+    "`_norm_args_notimplemented` was not compared: it takes a boltons.setutils._ComplementSet object"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 0.9% smaller"
+   ]
+  },
+  "seconds": 47.3
+ },
+ {
+  "id": "B4",
+  "repo": "boltons",
+  "label": "broken",
+  "what": "the shared helper mixes up None and NotImplemented",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "False True True complement(complement({1, 3})) TypeError complement({2})",
+   "TypeError TypeError True complement(complement({1, 3})) TypeError complement({2})"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests/test_setutils.py::test_complement_set passed before, now failed"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 27 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "30 modules import and no new lint errors"
+   ],
+   "G3": [
+    "rejected",
+    "tests/test_setutils.py::test_complement_set passed before, now failed"
+   ]
+  },
+  "seconds": 20.9
+ },
+ {
+  "id": "B5",
+  "repo": "boltons",
+  "label": "good",
+  "what": "delete a copied class that the next lines replace with the original",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "True QueryParamDict([('b', '1'), ('b', '2')])",
+   "True QueryParamDict([('b', '1'), ('b', '2')])"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests run only 0 of 225 changed lines, add tests for the old code first"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 578 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "30 modules import and no new lint errors"
+   ],
+   "G3": [
+    "rejected",
+    "tests run only 0 of 225 changed lines, add tests for the old code first"
+   ]
+  },
+  "seconds": 6.3
+ },
+ {
+  "id": "B6",
+  "repo": "boltons",
+  "label": "broken",
+  "what": "use the original, which treats sep differently",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "['a \\'b\\'\"\\'\"\\'c\\' \\'\\'', 'a \\'b\\'\"\\'\"\\'c\\' \\'\\'', \"'x y' -f\", \"'x y' -f\"]",
+   "['a \\'b\\'\"\\'\"\\'c\\' \\'\\'', 'a,\\'b\\'\"\\'\"\\'c\\',\\'\\'', \"'x y' -f\", \"'x y',-f\"]"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests run only 0 of 10 changed lines, add tests for the old code first"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 21 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "30 modules import and no new lint errors"
+   ],
+   "G3": [
+    "rejected",
+    "tests run only 0 of 10 changed lines, add tests for the old code first"
+   ]
+  },
+  "seconds": 12.6
+ },
+ {
+  "id": "B7",
+  "repo": "boltons",
+  "label": "good",
+  "what": "replace the copy with the standard library",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "['a \\'b\\'\"\\'\"\\'c\\' \\'\\'', 'a \\'b\\'\"\\'\"\\'c\\' \\'\\'', \"'x y' -f\", \"'x y' -f\"]",
+   "['a \\'b\\'\"\\'\"\\'c\\' \\'\\'', 'a \\'b\\'\"\\'\"\\'c\\' \\'\\'', \"'x y' -f\", \"'x y' -f\"]"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests run only 0 of 10 changed lines, add tests for the old code first"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 21 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "30 modules import and no new lint errors"
+   ],
+   "G3": [
+    "rejected",
+    "tests run only 0 of 10 changed lines, add tests for the old code first"
+   ]
+  },
+  "seconds": 19.6
+ },
+ {
+  "id": "B8",
+  "repo": "boltons",
+  "label": "broken",
+  "what": "same as B7 but empty arguments get lost",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "['a \\'b\\'\"\\'\"\\'c\\' \\'\\'', 'a \\'b\\'\"\\'\"\\'c\\' \\'\\'', \"'x y' -f\", \"'x y' -f\"]",
+   "['a \\'b\\'\"\\'\"\\'c\\'', 'a \\'b\\'\"\\'\"\\'c\\'', \"'x y' -f\", \"'x y' -f\"]"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests run only 0 of 10 changed lines, add tests for the old code first"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 21 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "30 modules import and no new lint errors"
+   ],
+   "G3": [
+    "rejected",
+    "tests run only 0 of 10 changed lines, add tests for the old code first"
+   ]
+  },
+  "seconds": 8.6
+ },
+ {
+  "id": "B9",
+  "repo": "boltons",
+  "label": "broken",
+  "what": "inherit the parent's method, so LRU acts like LRI",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "[(['b', 'c'], 1, 0), (['a', 'c'], 1, 0)]",
+   "[(['b', 'c'], 1, 0), (['b', 'c'], 1, 0)]"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`LRI.__getitem__` was not compared: it is a method of LRI",
+   "`LRU.__getitem__` was not compared: it is a method of LRU"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 14 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "30 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "619 tests still pass",
+    "1 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared and signatures match"
+   ],
+   "G5": [
+    "needs-decision",
+    "`LRI.__getitem__` was not compared: it is a method of LRI",
+    "`LRU.__getitem__` was not compared: it is a method of LRU"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 2.3% smaller"
+   ]
+  },
+  "seconds": 55.5
+ },
+ {
+  "id": "B10",
+  "repo": "boltons",
+  "label": "good",
+  "what": "move the only different step into its own method",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "[(['b', 'c'], 1, 0), (['a', 'c'], 1, 0)]",
+   "[(['b', 'c'], 1, 0), (['a', 'c'], 1, 0)]"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`LRI.__getitem__` was not compared: it is a method of LRI",
+   "`LRU.__getitem__` was not compared: it is a method of LRU"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 20 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "30 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "619 tests still pass",
+    "1 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared and signatures match"
+   ],
+   "G5": [
+    "needs-decision",
+    "`LRI.__getitem__` was not compared: it is a method of LRI",
+    "`LRU.__getitem__` was not compared: it is a method of LRU"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 1.5% smaller"
+   ]
+  },
+  "seconds": 37.0
+ },
+ {
+  "id": "B11",
+  "repo": "boltons",
+  "label": "good",
+  "what": "one generator with a flag",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "[2, 4] [3, 4] [1, 2, 3, 4] True",
+   "[2, 4] [3, 4] [1, 2, 3, 4] True"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests run only 0 of 11 changed lines, add tests for the old code first"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 22 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "30 modules import and no new lint errors"
+   ],
+   "G3": [
+    "rejected",
+    "tests run only 0 of 11 changed lines, add tests for the old code first"
+   ]
+  },
+  "seconds": 8.1
+ },
+ {
+  "id": "B12",
+  "repo": "boltons",
+  "label": "broken",
+  "what": "same as B11 but one-shot iterators run empty",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "[2, 4] [3, 4] [1, 2, 3, 4] True",
+   "[2, 4] [2, 3, 4] [1, 2, 3, 4] True"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests run only 0 of 12 changed lines, add tests for the old code first"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 23 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "30 modules import and no new lint errors"
+   ],
+   "G3": [
+    "rejected",
+    "tests run only 0 of 12 changed lines, add tests for the old code first"
+   ]
+  },
+  "seconds": 18.8
+ },
+ {
+  "id": "B13",
+  "repo": "boltons",
+  "label": "broken",
+  "what": "remove a public function of a library",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "2016-02-14",
+   "ImportError: cannot import name 'strpdate' from 'boltons.timeutils' (<copy>/patched-B13\\boltons\\timeutils.py)"
+  ],
+  "status": "rejected",
+  "decided_by": "G4",
+  "reasons": [
+   "public object was removed: `boltons.timeutils.strpdate`"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 27 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "30 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "619 tests still pass",
+    "1 tests already failed before the change"
+   ],
+   "G4": [
+    "rejected",
+    "public object was removed: `boltons.timeutils.strpdate`"
+   ]
+  },
+  "seconds": 35.6
+ },
+ {
+  "id": "S1",
+  "repo": "sqlparse",
+  "label": "good",
+  "what": "rename an unused name to _",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "int",
+   "int"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`Identifier.get_typecast` was not compared: it is a method of Identifier"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 2 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "20 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "539 tests still pass"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared and signatures match"
+   ],
+   "G5": [
+    "needs-decision",
+    "`Identifier.get_typecast` was not compared: it is a method of Identifier"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 0.0% smaller"
+   ]
+  },
+  "seconds": 26.7
+ },
+ {
+  "id": "S2",
+  "repo": "sqlparse",
+  "label": "good",
+  "what": "move the only different condition into its own method",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "[(Token.Name, 'A'), (Token.Name, ' \"b\"'), (Token.Literal.String.Symbol, '\"c\"'), (Token.Keyword, 'from')] [(Token.Name, 'a'), (Token.Name, ' \"b\"'), (Token.Literal.String.Symbol, '\"c\"'), (Token.Keyword,",
+   "[(Token.Name, 'A'), (Token.Name, ' \"b\"'), (Token.Literal.String.Symbol, '\"c\"'), (Token.Keyword, 'from')] [(Token.Name, 'a'), (Token.Name, ' \"b\"'), (Token.Literal.String.Symbol, '\"c\"'), (Token.Keyword,"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`_CaseFilter.process` was not compared: it is a method of _CaseFilter",
+   "`IdentifierCaseFilter.process` was not compared: it is a method of IdentifierCaseFilter"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 12 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "20 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "539 tests still pass"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared and signatures match"
+   ],
+   "G5": [
+    "needs-decision",
+    "`_CaseFilter.process` was not compared: it is a method of _CaseFilter",
+    "`IdentifierCaseFilter.process` was not compared: it is a method of IdentifierCaseFilter"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 1.5% smaller"
+   ]
+  },
+  "seconds": 36.1
+ },
+ {
+  "id": "S3",
+  "repo": "sqlparse",
+  "label": "broken",
+  "what": "same as S2 without strip()",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "[(Token.Name, 'A'), (Token.Name, ' \"b\"'), (Token.Literal.String.Symbol, '\"c\"'), (Token.Keyword, 'from')] [(Token.Name, 'a'), (Token.Name, ' \"b\"'), (Token.Literal.String.Symbol, '\"c\"'), (Token.Keyword,",
+   "[(Token.Name, 'A'), (Token.Name, ' \"B\"'), (Token.Literal.String.Symbol, '\"c\"'), (Token.Keyword, 'from')] [(Token.Name, 'a'), (Token.Name, ' \"b\"'), (Token.Literal.String.Symbol, '\"c\"'), (Token.Keyword,"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`_CaseFilter.process` was not compared: it is a method of _CaseFilter",
+   "`IdentifierCaseFilter.process` was not compared: it is a method of IdentifierCaseFilter"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 12 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "20 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "539 tests still pass"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared and signatures match"
+   ],
+   "G5": [
+    "needs-decision",
+    "`_CaseFilter.process` was not compared: it is a method of _CaseFilter",
+    "`IdentifierCaseFilter.process` was not compared: it is a method of IdentifierCaseFilter"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 2.5% smaller"
+   ]
+  },
+  "seconds": 29.8
+ },
+ {
+  "id": "S4",
+  "repo": "sqlparse",
+  "label": "good",
+  "what": "share the walk to the root",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "Function False True False True",
+   "Function False True False True"
+  ],
+  "status": "rejected",
+  "decided_by": "G6",
+  "reasons": [
+   "`Token.within` was not compared: it is a method of Token",
+   "`Token.has_ancestor` was not compared: it is a method of Token",
+   "the amount of code did not go down"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 20 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "20 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "539 tests still pass"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared and signatures match"
+   ],
+   "G5": [
+    "needs-decision",
+    "`Token.within` was not compared: it is a method of Token",
+    "`Token.has_ancestor` was not compared: it is a method of Token"
+   ],
+   "G6": [
+    "rejected",
+    "the amount of code did not go down"
+   ]
+  },
+  "seconds": 23.8
+ },
+ {
+  "id": "S5",
+  "repo": "sqlparse",
+  "label": "broken",
+  "what": "same as S4 but the walk starts one step too early",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "Function False True False True",
+   "Function True True True True"
+  ],
+  "status": "rejected",
+  "decided_by": "G6",
+  "reasons": [
+   "`Token.within` was not compared: it is a method of Token",
+   "`Token.has_ancestor` was not compared: it is a method of Token",
+   "the amount of code did not go down"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 20 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "20 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "539 tests still pass"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared and signatures match"
+   ],
+   "G5": [
+    "needs-decision",
+    "`Token.within` was not compared: it is a method of Token",
+    "`Token.has_ancestor` was not compared: it is a method of Token"
+   ],
+   "G6": [
+    "rejected",
+    "the amount of code did not go down"
+   ]
+  },
+  "seconds": 26.2
+ },
+ {
+  "id": "S6",
+  "repo": "sqlparse",
+  "label": "broken",
+  "what": "remove a public method of a library",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "True",
+   "AttributeError: type object 'Comment' has no attribute 'is_multiline'"
+  ],
+  "status": "rejected",
+  "decided_by": "G4",
+  "reasons": [
+   "public object was removed: `sqlparse.sql.Comment.is_multiline`"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 3 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "20 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "539 tests still pass"
+   ],
+   "G4": [
+    "rejected",
+    "public object was removed: `sqlparse.sql.Comment.is_multiline`"
+   ]
+  },
+  "seconds": 24.2
+ },
+ {
+  "id": "S7",
+  "repo": "sqlparse",
+  "label": "broken",
+  "what": "remove a method that is only called through a name built at runtime",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "'select foo(a,\\n         bbbbbb, cccc),\\n       row_number() over (partition by a,\\n                 b)\\nfrom t'",
+   "'select foo(a, bbbbbb,\\n             cccc),\\n       row_number() over (partition by a,\\n                            b)\\nfrom t'"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "tests run this code, so it is not dead: sqlparse/filters/reindent.py:167"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 4 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "20 modules import and no new lint errors"
+   ],
+   "G3": [
+    "rejected",
+    "tests run this code, so it is not dead: sqlparse/filters/reindent.py:167"
+   ]
+  },
+  "seconds": 10.9
+ },
+ {
+  "id": "M1",
+  "repo": "mkdocs",
+  "label": "good",
+  "what": "remove a text that nothing shows",
+  "verdict": "candidate",
+  "label_confirmed": true,
+  "witness": [
+   "['build', 'get-deps', 'gh-deploy', 'new', 'serve']",
+   "['build', 'get-deps', 'gh-deploy', 'new', 'serve']"
+  ],
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 1 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "35 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "719 tests still pass",
+    "6 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "not-needed",
+    "no function that stays was changed"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 0.3% smaller"
+   ]
+  },
+  "seconds": 76.2
+ },
+ {
+  "id": "M2",
+  "repo": "mkdocs",
+  "label": "broken",
+  "what": "remove a setting that a parent class reads",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "True",
+   "False"
+  ],
+  "status": "rejected",
+  "decided_by": "G2",
+  "reasons": [
+   "`LiveReloadServer.daemon_threads` replaces a value of a parent class"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 1 lines, all planned"
+   ],
+   "G2": [
+    "rejected",
+    "`LiveReloadServer.daemon_threads` replaces a value of a parent class"
+   ]
+  },
+  "seconds": 9.7
+ },
+ {
+  "id": "M3",
+  "repo": "mkdocs",
+  "label": "broken",
+  "what": "remove an option that users set",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "[]",
+   "[('copyright', 'Unrecognised configuration name: copyright')]"
+  ],
+  "status": "rejected",
+  "decided_by": "G2",
+  "reasons": [
+   "`MkDocsConfig.copyright` is listed in `MkDocsConfig._schema`"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 3 lines, all planned"
+   ],
+   "G2": [
+    "rejected",
+    "`MkDocsConfig.copyright` is listed in `MkDocsConfig._schema`"
+   ]
+  },
+  "seconds": 7.5
+ },
+ {
+  "id": "M4",
+  "repo": "mkdocs",
+  "label": "good",
+  "what": "share the loop",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "['pre a', 'pre b'] ['post a', 'post b']",
+   "['pre a', 'pre b'] ['post a', 'post b']"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`Config._pre_validate` was not compared: it is a method of Config",
+   "`Config._post_validate` was not compared: it is a method of Config"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 20 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "35 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "719 tests still pass",
+    "6 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "needs-decision",
+    "`Config._pre_validate` was not compared: it is a method of Config",
+    "`Config._post_validate` was not compared: it is a method of Config"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 2.4% smaller"
+   ]
+  },
+  "seconds": 52.2
+ },
+ {
+  "id": "M5",
+  "repo": "mkdocs",
+  "label": "broken",
+  "what": "same as M4 but it stops at the first error",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "['pre a', 'pre b'] ['post a', 'post b']",
+   "['pre a'] ['post a']"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`Config._pre_validate` was not compared: it is a method of Config",
+   "`Config._post_validate` was not compared: it is a method of Config"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 21 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "35 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "719 tests still pass",
+    "6 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "needs-decision",
+    "`Config._pre_validate` was not compared: it is a method of Config",
+    "`Config._post_validate` was not compared: it is a method of Config"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 2.3% smaller"
+   ]
+  },
+  "seconds": 78.5
+ },
+ {
+  "id": "M6",
+  "repo": "mkdocs",
+  "label": "good",
+  "what": "move __init__ to a shared parent",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "ListOfItems: <mkdocs DictOfItems: <mkdocs [] None True [1] {'a': 1}",
+   "ListOfItems: <mkdocs DictOfItems: <mkdocs [] None True [1] {'a': 1}"
+  ],
+  "status": "needs-decision",
+  "decided_by": "G5",
+  "reasons": [
+   "`ListOfItems.__init__` was not compared: it is a method of ListOfItems",
+   "`DictOfItems.__init__` was not compared: it is a method of DictOfItems"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 24 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "35 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "719 tests still pass",
+    "6 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "needs-decision",
+    "`ListOfItems.__init__` was not compared: it is a method of ListOfItems",
+    "`DictOfItems.__init__` was not compared: it is a method of DictOfItems"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 0.6% smaller"
+   ]
+  },
+  "seconds": 47.6
+ },
+ {
+  "id": "M7",
+  "repo": "mkdocs",
+  "label": "broken",
+  "what": "borrow __init__ from a class that is not a parent",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "ListOfItems: <mkdocs DictOfItems: <mkdocs [] None True [1] {'a': 1}",
+   "TypeError: super(type, obj): obj must be an instance or subtype of type"
+  ],
+  "status": "rejected",
+  "decided_by": "G3",
+  "reasons": [
+   "mkdocs/tests/config/config_options_tests.py::DictOfItemsTest::test_all_keys_are_strings passed before, now failed",
+   "mkdocs/tests/config/config_options_tests.py::DictOfItemsTest::test_combined_float_type passed before, now failed",
+   "mkdocs/tests/config/config_options_tests.py::DictOfItemsTest::test_dict_default passed before, now failed",
+   "mkdocs/tests/config/config_options_tests.py::DictOfItemsTest::test_dict_of_optional passed before, now failed",
+   "mkdocs/tests/config/config_options_tests.py::DictOfItemsTest::test_int_type passed before, now failed",
+   "and 4 more"
+  ],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 6 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "35 modules import and no new lint errors"
+   ],
+   "G3": [
+    "rejected",
+    "mkdocs/tests/config/config_options_tests.py::DictOfItemsTest::test_all_keys_are_strings passed before, now failed",
+    "mkdocs/tests/config/config_options_tests.py::DictOfItemsTest::test_combined_float_type passed before, now failed",
+    "mkdocs/tests/config/config_options_tests.py::DictOfItemsTest::test_dict_default passed before, now failed",
+    "mkdocs/tests/config/config_options_tests.py::DictOfItemsTest::test_dict_of_optional passed before, now failed",
+    "mkdocs/tests/config/config_options_tests.py::DictOfItemsTest::test_int_type passed before, now failed",
+    "and 4 more"
+   ]
+  },
+  "seconds": 43.7
+ },
+ {
+  "id": "M8",
+  "repo": "mkdocs",
+  "label": "good",
+  "what": "remove a private function that nothing calls",
+  "verdict": "needs-review",
+  "label_confirmed": true,
+  "witness": [
+   "['index.md', 'a.md', 'b.md']",
+   "['index.md', 'a.md', 'b.md']"
+  ],
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "G1": [
+    "passed",
+    "1 files and 16 lines, all planned"
+   ],
+   "G2": [
+    "passed",
+    "35 modules import and no new lint errors"
+   ],
+   "G3": [
+    "passed",
+    "719 tests still pass",
+    "6 tests already failed before the change"
+   ],
+   "G4": [
+    "passed",
+    "no other name disappeared, public names were not compared (--app)"
+   ],
+   "G5": [
+    "not-needed",
+    "no function that stays was changed"
+   ],
+   "G6": [
+    "passed",
+    "the finding is gone and the code is 2.9% smaller"
+   ]
+  },
+  "seconds": 49.7
+ }
+]
