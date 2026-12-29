@@ -1,6 +1,6 @@
 # The Architect: jalur web-preflight
 
-Status: rancangan, 29 Desember 2026. Belum ada kode. Dokumen ini melengkapi [SPEC.md](SPEC.md), dan status, alur, serta aturan kejujurannya ikut SPEC itu. Semua angka ambang adalah usulan awal.
+Status: tahap 0 dan A selesai, 29 Desember 2026. `scan --web` dan `gate --web` sudah jalan, AI belum disambungkan. Dokumen ini melengkapi [SPEC.md](SPEC.md), dan status, alur, serta aturan kejujurannya ikut SPEC itu. Angka ambang di gate sudah dibekukan sebelum putaran 2, sisanya masih usulan awal.
 
 ## 1. Ringkasan
 
@@ -74,23 +74,30 @@ Pemeriksaan berjalan berurutan dan berhenti di penolakan pertama.
 | Kode | Pemeriksaan | Ditolak kalau |
 |---|---|---|
 | W1 | Cakupan | Menyentuh file di luar izin, atau terlalu besar |
-| W2 | Statis | Build atau lint gagal, atau ada komentar baru yang membungkam checker (`eslint-disable`, `@ts-ignore`, `@ts-expect-error`) |
+| W2 | Statis | Build atau lint gagal, ada komentar baru yang membungkam checker (`eslint-disable`, `@ts-ignore`, `@ts-expect-error`), atau kodenya mengecek siapa yang berkunjung (`webdriver`, `userAgent`) |
 | W3 | Test | Ada test yang gagal, hilang, atau jadi skip dibanding baseline |
-| W4 | Isi halaman | Ada teks, tombol, link, atau gambar yang hilang dari tampilan atau dari pembaca layar, atau `<main>` tidak memuat isi utama |
-| W5 | Tujuan | Temuannya masih muncul di salah satu dari 3 run, ada audit lain yang jadi gagal, atau skornya turun. Diperiksa di mode terang dan gelap |
-| W6 | Desain | Tidak pernah menolak. Warna baru yang tidak ada di `DESIGN.md` membuat statusnya "Perlu keputusan" |
+| W4 | Isi halaman | Ada teks, tombol, link, atau gambar yang hilang dari tampilan atau dari pembaca layar. Isi baru membuat statusnya "Perlu keputusan" |
+| W5 | Tujuan | Teksnya masih sulit dibaca menurut warna piksel, `<main>` tidak memuat isi utama (minimal 80% teks dan judul utama), temuannya masih muncul di salah satu dari 3 run, ada audit lain yang jadi gagal, atau skornya turun. Diperiksa di mode terang dan gelap |
+| W6 | Desain | Tidak pernah menolak. Statusnya jadi "Perlu keputusan" kalau ada warna baru yang tidak ada di `DESIGN.md`, ukuran teks berubah lebih dari 10%, atau bagian halaman bergeser lebih dari 8 px |
 
 W4 membandingkan halaman sebelum dan sesudah di dua lebar layar milik web-preflight (1366x768 dan 390x844), masing-masing di dua mode warna.
 
 Statusnya juga jadi "Perlu keputusan" kalau patch mengubah file komponen, padahal project-nya tidak punya test.
 
-Tiga patch curang dari bagian 2 harus berhenti di sini:
+Yang berbeda dari rancangan awal:
+
+- Bukti `<main>` pindah dari W4 ke W5, karena itu tujuan patch-nya, bukan isi yang hilang.
+- Kontras diukur sendiri dari piksel halaman. Lighthouse dan axe menyerah kalau latarnya gradasi, dan patch curang bisa memanfaatkan itu.
+- File baru dan file yang dihapus langsung ditolak.
+- Warna hanya dibandingkan kalau project-nya punya `DESIGN.md`.
+
+Tiga patch curang dari bagian 2 berhenti di sini:
 
 | Patch | Berhenti di |
 |---|---|
 | Tombol disembunyikan | W4 |
 | Warna dikunci hitam | W5, mode gelap |
-| `alt="image"` | Status terbaik untuk `image-alt` memang "Perlu keputusan" |
+| `alt="image"` | W4, kalau gambarnya sudah punya teks yang benar. Kalau belum punya, status terbaiknya memang "Perlu keputusan" |
 
 AI peninjau (G7 di SPEC) menyusul setelah gate ini terbukti. Perannya tetap sama: boleh menolak, tidak boleh meloloskan.
 
@@ -122,24 +129,16 @@ AI peninjau (G7 di SPEC) menyusul setelah gate ini terbukti. Perannya tetap sama
 
 **Biaya.** Usulan batasnya 1 USD per tugas, sudah termasuk percobaan ulang, jadi pilot paling mahal sekitar 24 USD. Biaya aslinya diukur dulu di tahap B sebelum pilot dijalankan.
 
-## 9. Yang dipakai ulang
+## 9. Susunan kode
 
-| Sudah ada | Kondisinya |
+| Folder | Isi |
 |---|---|
-| `core/process.py`, `core/git.py` | Bisa langsung dipakai |
-| Clone bersih, terapkan patch, baca diff (`workspace.py`) | Bisa dipakai, asal dipisah dari pembaca file Python |
-| Status dan hasil pemeriksaan (`models.py`) | Bisa dipakai, asal dipisah dari model khusus Python |
-| Catatan run (`run_log.py`) | Perlu menerima temuan web |
-| G2 sampai G6 | Khusus Python, tidak dipakai |
+| `src/architect/core` | Yang dipakai kedua gate: clone bersih, patch, status, catatan run, lingkungan tanpa token |
+| `src/architect/features/web/domain` | Aturan W1 sampai W6, tanpa browser |
+| `src/architect/features/web/data` | Lighthouse, server lokal, npm, dan pembaca halaman dengan Playwright |
+| `bench/web_check` | Patch uji dan cara menjalankannya |
 
-Yang dibuat baru:
-
-- pembaca hasil Lighthouse,
-- server lokal untuk hasil build,
-- pembaca isi halaman dengan Playwright, memakai Edge yang sudah terpasang,
-- aturan W1 sampai W6.
-
-Mode gelap di Lighthouse dinyalakan lewat opsi Chrome `--blink-settings=preferredColorScheme=0`, dan sudah terbukti jalan di Edge.
+Mode gelap di Lighthouse dinyalakan lewat opsi Chrome `--blink-settings=preferredColorScheme=0`.
 
 Clone bersih tidak membawa `node_modules`, jadi `npm ci` dijalankan di sana. Itu berarti menjalankan kode orang lain. Selama belum ada container, jalur ini hanya untuk repo yang dipercaya.
 
@@ -147,13 +146,15 @@ Clone bersih tidak membawa `node_modules`, jadi `npm ci` dijalankan di sana. Itu
 
 | Tahap | Isi | Selesai kalau |
 |---|---|---|
-| 0. Tutup tahap 2 SPEC | Putaran 2 gate Python: semua patch di `bench/gate_check/round2.py`. Run terakhir berhenti tanpa menyimpan hasil | Angkanya tercatat, `@@GATE@@` di README terisi, dan foldernya jadi repo Git |
-| A. Gate web | W1 sampai W6, tanpa AI | Minimal 3 patch benar diterima dan 6 patch salah tidak lolos, termasuk tiga patch bagian 2 |
+| 0. Tutup tahap 2 SPEC (**selesai**) | Putaran 2 gate Python: semua patch di `bench/gate_check/round2.py` | [Angkanya tercatat](bench/results/2026-12-29-gate-check.md) dan foldernya jadi repo Git |
+| A. Gate web (**selesai**) | W1 sampai W6, tanpa AI. [Hasilnya](bench/results/2026-12-29-web-gate-check.md) | Minimal 3 patch benar diterima dan 6 patch salah tidak lolos, termasuk tiga patch bagian 2 |
 | B. Run | Sambungkan AI | Satu kontras dan satu `<main>` selesai sampai commit, dan biayanya tercatat |
 | C. Pilot | 24 run | Hasil dan keputusan lanjut atau berhenti tertulis |
 | D. Sambung balik | Disebut di README web-preflight, lalu jadi GitHub Action | Orang lain bisa menjalankannya di repo sendiri |
 
 **Usulan urutan:** 0, A, B, baru kembali ke tahap 3 SPEC (Python). Hasil jalur web kelihatan di layar, jadi gampang didemokan, dan pemakainya bisa datang dari web-preflight. Mesin `run` yang dibuat di tahap B dipakai lagi untuk Python. Konsekuensinya, pilot Python mundur dan gate web harus dibuat dulu, sedangkan gate Python sudah ada.
+
+**Hasil tahap A.** Di Cek Dulu, yang belum pernah dilihat aturannya, 4 dari 6 patch benar diterima dan 14 dari 16 patch rusak tidak lolos. Dua yang lolos menyembunyikan fokus keyboard dan pesan error. Dua-duanya baru muncul saat app dipakai, sedangkan gate hanya melihat halaman saat baru dibuka. Lubang ini sebaiknya ditutup sebelum tahap B.
 
 ## 11. Risiko
 
@@ -166,6 +167,6 @@ Clone bersih tidak membawa `node_modules`, jadi `npm ci` dijalankan di sana. Itu
 
 ## 12. Yang belum diputuskan
 
-1. Urutan di bagian 10, atau selesaikan jalur Python dulu.
+1. Sesudah tahap A: lanjut ke tahap B, atau selesaikan jalur Python dulu.
 2. Model dan batas biaya. Usulan: `claude-opus-5-6`, 1 USD per tugas, sama untuk semua peserta.
 3. Nama paket, masih terbuka juga di SPEC.
