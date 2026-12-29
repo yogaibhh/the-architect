@@ -110,7 +110,8 @@ def _compare_text(pages: Sequence, step: Step) -> Found:
     problems = [harder_to_read((page,), (step.page,)) for page in pages]
     for what in problems[0]:
         if all(what in others for others in problems):
-            yield Outcome.REJECTED, f"{what}, {step.name}"
+            without_view = what.replace(f" at {step.page.name}", "")
+            yield Outcome.REJECTED, f"{without_view}, {step.name}"
 
 
 def _single(usage: Usage) -> dict[str, Stop]:

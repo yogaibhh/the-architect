@@ -347,7 +347,10 @@ def test_what_a_click_shows_has_to_stay():
         (view(tree=error.tree), "text `Name is missing` is gone after a click on `Send`"),
         (view(*error.items), "for screen readers is gone"),
         (error, "focus no longer goes to `Name` after a click on `Send`"),
-        (view(text("Name is missing", contrast=1.0), tree=error.tree), "hard to read"),
+        (
+            view(text("Name is missing", contrast=1.0), tree=error.tree),
+            "now: contrast 1.0, needs 4.5, after",
+        ),
         (None, "can no longer be clicked"),
     ):
         found, reasons = outcome_of_use(old, used(click("Send", page)))
