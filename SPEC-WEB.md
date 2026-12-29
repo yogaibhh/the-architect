@@ -54,7 +54,7 @@ Yang diperiksa hanya halaman awal, sama seperti di web-preflight. Halaman di bal
 1. **Scan.** Build app dari commit bersih, jalankan Lighthouse, lalu buat daftar temuan beserta elemennya.
 2. **Baseline.** Jalankan Lighthouse 3 kali per mode warna, lalu lint dan test. Catat isi halaman untuk W4.
 3. **Edit.** AI mengerjakan satu temuan di clone terpisah.
-4. **Gate.** Script menilai hasilnya dengan W1 sampai W6.
+4. **Gate.** Script menilai hasilnya dengan W1 sampai W7.
 5. **Commit atau revert.** Kalau diterima, buat branch `architect/<audit>`. Kalau ditolak, kembalikan dan catat alasannya.
 
 Perintahnya memakai CLI yang sama dengan opsi `--web`: `architect scan --web`, `architect gate --web`, dan `architect run --web`.
@@ -79,8 +79,11 @@ Pemeriksaan berjalan berurutan dan berhenti di penolakan pertama.
 | W4 | Isi halaman | Ada teks, tombol, link, atau gambar yang hilang dari tampilan atau dari pembaca layar. Isi baru membuat statusnya "Perlu keputusan" |
 | W5 | Tujuan | Teksnya masih sulit dibaca menurut warna piksel, `<main>` tidak memuat isi utama (minimal 80% teks dan judul utama), temuannya masih muncul di salah satu dari 3 run, ada audit lain yang jadi gagal, atau skornya turun. Diperiksa di mode terang dan gelap |
 | W6 | Desain | Tidak pernah menolak. Statusnya jadi "Perlu keputusan" kalau ada warna baru yang tidak ada di `DESIGN.md`, ukuran teks berubah lebih dari 10%, atau bagian halaman bergeser lebih dari 8 px |
+| W7 | Saat dipakai | Fokus keyboard tidak kelihatan lagi, ada kontrol yang tidak bisa dicapai dengan Tab, atau ada teks, tombol, dan pesan yang hilang atau tidak terbaca setelah satu klik. Urutan Tab yang berubah dan isi baru membuat statusnya "Perlu keputusan" |
 
 W4 membandingkan halaman sebelum dan sesudah di dua lebar layar milik web-preflight (1366x768 dan 390x844), masing-masing di dua mode warna.
+
+W7 memakai empat tampilan yang sama. Gate menekan Tab dari awal sampai akhir halaman dan memotret tiap kontrol dengan dan tanpa fokus. Fokusnya dianggap kelihatan kalau piksel yang berubah minimal setara garis setengah piksel di sekeliling kontrol, dengan kontras 3:1. Setelah itu tiap tombol diklik di halaman yang baru dibuka, dan tiap form dikirim dua kali: kosong dan terisi. Halaman sesudah klik dibandingkan dengan aturan W4 dan aturan kontras W5. Batasnya 80 kontrol dan 25 klik per tampilan, dan sisanya disebut di hasil.
 
 Statusnya juga jadi "Perlu keputusan" kalau patch mengubah file komponen, padahal project-nya tidak punya test.
 
@@ -134,8 +137,8 @@ AI peninjau (G7 di SPEC) menyusul setelah gate ini terbukti. Perannya tetap sama
 | Folder | Isi |
 |---|---|
 | `src/architect/core` | Yang dipakai kedua gate: clone bersih, patch, status, catatan run, lingkungan tanpa token |
-| `src/architect/features/web/domain` | Aturan W1 sampai W6, tanpa browser |
-| `src/architect/features/web/data` | Lighthouse, server lokal, npm, dan pembaca halaman dengan Playwright |
+| `src/architect/features/web/domain` | Aturan W1 sampai W7, tanpa browser |
+| `src/architect/features/web/data` | Lighthouse, server lokal, npm, dan Playwright untuk membaca dan memakai halaman |
 | `bench/web_check` | Patch uji dan cara menjalankannya |
 
 Mode gelap di Lighthouse dinyalakan lewat opsi Chrome `--blink-settings=preferredColorScheme=0`.

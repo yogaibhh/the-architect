@@ -62,12 +62,15 @@ The findings come from the accessibility part of Lighthouse, in light and dark m
 | W4 Page content | loses text, a button, a link or a picture, on screen or for screen readers |
 | W5 Goal | leaves the problem in one of the modes, or causes a new one |
 | W6 Design | never rejects, but asks a person about new colours, text sizes and moved parts |
+| W7 In use | hides the keyboard focus, takes a control out of reach of the Tab key, or loses something that shows up after a click |
 
 Contrast is measured from the pixels on the page, because Lighthouse skips text on a gradient.
 
+For W7 the gate walks through the page with the Tab key and compares each control with and without the focus. Then it clicks every button on a fresh page, sends every form empty and filled in, and compares what appears.
+
 Two findings can be accepted without a person: `color-contrast` and `landmark-one-main`. For a missing description (`image-alt`, `button-name`, `link-name`, `label`) the best answer is "needs a decision", because no script can tell whether a description is right.
 
-The gate only looks at the start page as it loads. It does not click, type or move the keyboard focus. It works with npm projects that build to a folder. Tests are compared for Vitest and Jest. Use `--dist` if the build does not end up in `dist`.
+The gate only knows the start page and what is one click away from it. It does not follow links, click twice, wait for messages that come or go later, or look at scrolling. It works with npm projects that build to a folder. Tests are compared for Vitest and Jest. Use `--dist` if the build does not end up in `dist`.
 
 ## Python code
 
