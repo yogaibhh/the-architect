@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Refactors Python code with AI, and lets measurements decide what is kept."
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "bandit>=1.9.4",
     "griffe>=2.5.0",

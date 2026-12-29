@@ -122,3 +122,7 @@ The full plans are in Indonesian: [SPEC.md](SPEC.md) for Python and [SPEC-WEB.md
 uv run pytest
 uv run ruff check src tests
 ```
+
+## License
+
+[MIT](LICENSE). The tools it runs are installed separately and keep their own licenses.
