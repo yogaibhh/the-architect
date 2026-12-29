@@ -103,6 +103,49 @@ class PageView:
 
 
 @dataclass(frozen=True)
+class Stop:
+    """A place where the Tab key takes the visitor."""
+
+    key: str
+    label: str
+    clear: float
+    """Pixels that change by 3:1 or more when it gets focus, for each pixel of its edge."""
+    faint: float
+    """The same for every change that an eye could notice."""
+
+
+@dataclass(frozen=True)
+class Step:
+    """One click on a fresh page, and what the page looks like after it."""
+
+    key: str
+    label: str
+    is_filled: bool
+    """Were the fields of the form filled in first?"""
+    page: PageView | None
+    """None when the click did not get through."""
+    focus: str = ""
+    """The key of the control that has the keyboard focus now."""
+    focus_label: str = ""
+
+    @property
+    def name(self) -> str:
+        start = "filling in the form and a click" if self.is_filled else "a click"
+        return f"after {start} on `{self.label}`"
+
+
+@dataclass(frozen=True)
+class Usage:
+    """What happens when somebody uses the page at one width in one colour mode."""
+
+    name: str
+    stops: tuple[Stop, ...]
+    steps: tuple[Step, ...]
+    untried: int = 0
+    """Controls beyond the limit."""
+
+
+@dataclass(frozen=True)
 class Line:
     """One added or removed line. Lines where only spaces changed are left out."""
 
@@ -142,5 +185,7 @@ class WebBaseline:
     tests: tuple[TestReport, ...]
     lint_passed: bool | None
     """None when the repo has no lint script."""
+    usages: tuple[tuple[Usage, ...], ...] = ()
+    """Also taken more than once."""
     texts: Mapping[str, str] = field(default_factory=dict)
     """Path -> text of the files a patch may change, and of DESIGN.md."""

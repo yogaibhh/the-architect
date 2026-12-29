@@ -21,8 +21,9 @@ from architect.core.workspace import (
 from architect.features.web.data.lighthouse import run_audits
 from architect.features.web.data.node_app import NodeApp, share_packages
 from architect.features.web.data.page_reader import read_views
+from architect.features.web.data.page_user import read_usage
 from architect.features.web.data.server import serve
-from architect.features.web.domain import content, design, goal, scope, static, tests
+from architect.features.web.domain import content, design, goal, scope, static, tests, usage
 from architect.features.web.domain.audits import SUPPORTED, find_findings, unstable_audits
 from architect.features.web.domain.changes import read_lines
 from architect.features.web.domain.models import WebBaseline, WebChange, WebFinding
@@ -95,6 +96,11 @@ class WebGate:
             texts = self.baseline.texts
             return design.check_design(change, texts, self.baseline.views, tuple(views))
 
+        def check_usage() -> CheckResult:
+            with serve(after / self.options.output) as url:
+                now = read_usage(url)
+            return usage.check_usage(change.finding.id, self.baseline.usages, now)
+
         return [
             lambda: scope.check_scope(change),
             lambda: self._check_static(change, after),
@@ -106,6 +112,7 @@ class WebGate:
             check_content,
             check_goal,
             check_design,
+            check_usage,
         ]
 
     def _check_static(self, change: WebChange, after: Path) -> CheckResult:
@@ -122,11 +129,12 @@ def prepare(repo: Path, folder: Path, options: WebOptions) -> WebGate:
     """Copy the app into `folder`, build it and measure how it behaves today."""
     commit, before, app = _build(repo, folder, options)
     with serve(before / options.output) as url, ThreadPoolExecutor(1) as pool:
-        views = pool.submit(lambda: (read_views(url), read_views(url)))
+        pages = pool.submit(lambda: [(read_views(url), read_usage(url)) for _ in range(2)])
         lint_passed, _ = app.lint(before)
         reports = (app.test(before), app.test(before))
         runs = run_audits(url, app.scratch, options.runs)
-        baseline = WebBaseline(runs, views.result(), reports, lint_passed, _read_texts(before))
+        views, usages = zip(*pages.result(), strict=True)
+        baseline = WebBaseline(runs, views, reports, lint_passed, usages, _read_texts(before))
     return WebGate(commit, options, before, folder, app, baseline, _findings(runs))
 
 

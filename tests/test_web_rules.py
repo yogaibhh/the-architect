@@ -23,13 +23,17 @@ from architect.features.web.domain.models import (
     Mode,
     PageView,
     Place,
+    Step,
+    Stop,
     TestReport,
+    Usage,
     WebChange,
     WebFinding,
 )
 from architect.features.web.domain.scope import check_scope, touches_components
 from architect.features.web.domain.static import check_lines, judge_build
 from architect.features.web.domain.tests import check_tests
+from architect.features.web.domain.usage import check_usage
 
 BOTH = (Mode.LIGHT, Mode.DARK)
 CONTRAST = WebFinding("color-contrast", "Contrast", BOTH, (Place("button", "<button>", "Buy"),))
@@ -290,6 +294,98 @@ def test_a_moved_page_needs_a_person():
     assert check_design(made, {}, [(old,), (old,)], (far,)).outcome is Outcome.NEEDS_DECISION
     assert check_design(made, {}, [(old,), (old,)], (big,)).outcome is Outcome.NEEDS_DECISION
     assert check_design(made, {}, [(old,), (far,)], (far,)).outcome is Outcome.PASSED
+
+
+# W7
+
+
+def stop(key, clear=3.0, faint=3.0):
+    return Stop(key, key, clear, faint)
+
+
+def click(key, page, *, filled=False, focus=""):
+    return Step(key, key, filled, page, focus, focus)
+
+
+def used(*parts, untried=0):
+    stops = tuple(p for p in parts if isinstance(p, Stop))
+    return Usage("390px light", stops, tuple(p for p in parts if isinstance(p, Step)), untried)
+
+
+def outcome_of_use(old, new, again=None, audit="color-contrast"):
+    found = check_usage(audit, [(old,), (again or old,)], (new,))
+    return found.outcome, " ".join(found.reasons)
+
+
+@pytest.mark.parametrize(
+    ("was", "now", "outcome", "word"),
+    [
+        (stop("Buy"), stop("Buy"), Outcome.PASSED, "1 stops"),
+        (stop("Buy"), stop("Buy", 0, 0), Outcome.REJECTED, "nothing shows"),
+        (stop("Buy"), stop("Buy", 0.1), Outcome.REJECTED, "hard to see"),
+        (stop("Buy"), stop("Buy", 1.0), Outcome.NEEDS_DECISION, "half as strong"),
+        (stop("Buy"), stop("Sell"), Outcome.REJECTED, "no longer reaches `Buy`"),
+        (stop("Buy", 0, 0.1), stop("Buy", 0, 0), Outcome.PASSED, ""),
+    ],
+)
+def test_keyboard_focus_has_to_stay_visible(was, now, outcome, word):
+    found, reasons = outcome_of_use(used(was), used(now))
+    assert (found, word in reasons) == (outcome, True), reasons
+
+
+def test_another_route_of_the_tab_key_needs_a_person():
+    old, new = used(stop("Name"), stop("Send")), used(stop("Send"), stop("Name"))
+    assert outcome_of_use(old, new)[0] is Outcome.NEEDS_DECISION
+    assert outcome_of_use(old, used(*old.stops, stop("More")))[0] is Outcome.NEEDS_DECISION
+    assert outcome_of_use(old, new, again=new)[0] is Outcome.PASSED
+
+
+def test_what_a_click_shows_has_to_stay():
+    error = view(text("Name is missing"), tree=("alert: Name is missing",))
+    old = used(click("Send", error, focus="Name"))
+    for page, word in (
+        (view(tree=error.tree), "text `Name is missing` is gone after a click on `Send`"),
+        (view(*error.items), "for screen readers is gone"),
+        (error, "focus no longer goes to `Name` after a click on `Send`"),
+        (view(text("Name is missing", contrast=1.0), tree=error.tree), "hard to read"),
+        (None, "can no longer be clicked"),
+    ):
+        found, reasons = outcome_of_use(old, used(click("Send", page)))
+        assert (found, word in reasons) == (Outcome.REJECTED, True), reasons
+    assert outcome_of_use(old, used())[0] is Outcome.REJECTED
+    more = view(*error.items, text("Try later"), tree=error.tree)
+    new = used(click("Send", more, focus="Name"))
+    assert outcome_of_use(old, new)[0] is Outcome.NEEDS_DECISION
+    assert outcome_of_use(old, old) == (
+        Outcome.PASSED,
+        "0 stops of the Tab key and 1 clicks give the same in 1 views",
+    )
+
+
+def test_a_fix_for_a_missing_name_may_name_the_control():
+    page = view(Item(ItemKind.CONTROL, "button  button", "button button", "main", (0, 0, 9, 9)))
+    named = view(replace(page.items[0], key="button Close button"))
+    old = used(stop("button  button"), click("button  button", page, focus="button  button"))
+    key = "button Close button"
+    new = used(stop(key), click(key, named, focus=key))
+    assert outcome_of_use(old, new, audit="color-contrast")[0] is Outcome.REJECTED
+    assert outcome_of_use(old, new, audit="button-name")[0] is Outcome.NEEDS_DECISION
+    content = check_content("button-name", [(page,)], (named,))
+    assert content.outcome is Outcome.NEEDS_DECISION, content
+    assert check_content("button-name", [(page,)], (view(),)).outcome is Outcome.REJECTED
+
+
+def test_clicks_that_differ_by_themselves_are_ignored():
+    first, again, now = (used(click("Roll", view(text(n)))) for n in ("one", "two", "three"))
+    assert outcome_of_use(first, now, again)[0] is Outcome.PASSED
+    stuck = used(click("Roll", None))
+    assert outcome_of_use(first, stuck, again=stuck)[0] is Outcome.PASSED
+
+
+def test_controls_beyond_the_limit_are_mentioned():
+    page = used(stop("Buy"), untried=4)
+    assert "4 more controls were not tried" in outcome_of_use(page, page)[1]
+    assert outcome_of_use(used(), used())[0] is Outcome.NOT_NEEDED
 
 
 # Lighthouse

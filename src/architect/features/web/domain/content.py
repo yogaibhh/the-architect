@@ -9,8 +9,10 @@ from collections.abc import Iterable, Sequence
 from architect.core.verdict import CheckResult, Outcome
 from architect.features.web.domain.audits import NAMING
 from architect.features.web.domain.models import PageView
+from architect.features.web.domain.reasons import by_view
 
 CODE, NAME = "W4", "Page content"
+_UNNAMED = re.compile(r"([a-z]+)  (.*)")
 _NAMELESS = re.compile(r"[a-z]+(?: \[[^\]]*\])*")
 
 
@@ -21,27 +23,50 @@ def check_content(
     gained: dict[str, list[str]] = {}
     for index, new in enumerate(after):
         old = [views[index] for views in before]
-        for what in _lost_items(old, new) + _lost_entries(audit, old, new):
-            lost.setdefault(what, []).append(new.name)
-        for what in _new_items(old, new):
-            gained.setdefault(what, []).append(new.name)
+        for what in lost_parts(audit, old, new):
+            lost.setdefault(f"{what} is gone", []).append(new.name)
+        for what in new_parts(old, new):
+            gained.setdefault(f"{what} is new", []).append(new.name)
     if lost:
-        return _result(Outcome.REJECTED, *_describe(lost, "is gone", len(after)))
+        return _result(Outcome.REJECTED, *by_view(lost, len(after)))
     if gained:
-        return _result(Outcome.NEEDS_DECISION, *_describe(gained, "is new", len(after)))
+        return _result(Outcome.NEEDS_DECISION, *by_view(gained, len(after)))
     seen = max(len(view.items) for view in after)
     return _result(
         Outcome.PASSED, f"all {seen} visible parts are still there in {len(after)} views"
     )
 
 
-def _lost_items(old: Sequence[PageView], new: PageView) -> list[str]:
-    gone = _always(Counter(i.key for i in v.items) for v in old) - Counter(i.key for i in new.items)
+def lost_parts(audit: str, old: Sequence[PageView], new: PageView) -> list[str]:
+    """What every reading of the old page has and the new page has not."""
+    return _lost_items(audit, old, new) + _lost_entries(audit, old, new)
+
+
+def match_names(audit: str, old: Iterable[str], new: Iterable[str]) -> dict[str, str]:
+    """A fix for a missing name changes the key of a control. Returns its new key -> old key."""
+    old, new = Counter(old), Counter(new)
+    fresh = [key for key in new if key not in old]
+    found: dict[str, str] = {}
+    for key in (old - new).elements() if audit in NAMING else ():
+        if unnamed := _UNNAMED.fullmatch(key):
+            tag, target = unnamed.groups()
+            for name in fresh:
+                if name.startswith(f"{tag} ") and name.endswith(f" {target}"):
+                    found[name] = key
+                    fresh.remove(name)
+                    break
+    return found
+
+
+def _lost_items(audit: str, old: Sequence[PageView], new: PageView) -> list[str]:
+    was = always(Counter(item.key for item in view.items) for view in old)
+    names = match_names(audit, was.elements(), (item.key for item in new.items))
+    gone = was - Counter(names.get(item.key, item.key) for item in new.items)
     labels = {i.key: f"{i.kind} `{i.label}`" for i in old[0].items}
     return [labels[key] for key in gone]
 
 
-def _new_items(old: Sequence[PageView], new: PageView) -> list[str]:
+def new_parts(old: Sequence[PageView], new: PageView) -> list[str]:
     known = [{i.key for i in view.items} for view in old]
     changes = set.union(*known) != set.intersection(*known)
     return [] if changes else [f"{i.kind} `{i.label}`" for i in new.items if i.key not in known[0]]
@@ -50,7 +75,7 @@ def _new_items(old: Sequence[PageView], new: PageView) -> list[str]:
 def _lost_entries(audit: str, old: Sequence[PageView], new: PageView) -> list[str]:
     """Compare what a screen reader finds."""
     now = Counter(new.tree)
-    gone = _always(Counter(view.tree) for view in old) - now
+    gone = always(Counter(view.tree) for view in old) - now
     roles = Counter(_role(entry) for entry in new.tree)
     before = Counter(_role(entry) for entry in old[0].tree)
     lost = []
@@ -65,7 +90,7 @@ def _lost_entries(audit: str, old: Sequence[PageView], new: PageView) -> list[st
     return lost
 
 
-def _always(counts: Iterable[Counter[str]]) -> Counter[str]:
+def always(counts: Iterable[Counter[str]]) -> Counter[str]:
     """What every reading of the unchanged page has. Clocks and random texts drop out."""
     first, *others = counts
     for other in others:
@@ -75,14 +100,6 @@ def _always(counts: Iterable[Counter[str]]) -> Counter[str]:
 
 def _role(entry: str) -> str:
     return entry.partition(" ")[0].partition(":")[0]
-
-
-def _describe(found: dict[str, list[str]], what: str, views: int) -> list[str]:
-    reasons = []
-    for name, places in list(found.items())[:3]:
-        where = "in every view" if len(places) == views else f"at {', '.join(places)}"
-        reasons.append(f"{name} {what} {where}")
-    return reasons + ([f"and {len(found) - 3} more"] if len(found) > 3 else [])
 
 
 def _result(outcome: Outcome, *reasons: str) -> CheckResult:

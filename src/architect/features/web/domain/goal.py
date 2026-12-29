@@ -16,7 +16,7 @@ def check_page(
     finding: WebFinding, before: tuple[PageView, ...], after: tuple[PageView, ...]
 ) -> list[str]:
     """Prove the fix from the page itself. Lighthouse gives a full score to some fake fixes."""
-    problems = _harder_to_read(before, after)
+    problems = harder_to_read(before, after)
     if finding.id == "color-contrast":
         problems += _still_hard_to_read(finding, after)
     if finding.id == "landmark-one-main":
@@ -59,7 +59,7 @@ def rejected(problems: list[str]) -> CheckResult:
     return _result(Outcome.REJECTED, *problems[:3], *more)
 
 
-def _harder_to_read(before: tuple[PageView, ...], after: tuple[PageView, ...]) -> list[str]:
+def harder_to_read(before: tuple[PageView, ...], after: tuple[PageView, ...]) -> list[str]:
     """Text that was fine and is not any more, for example only in dark mode."""
     problems = []
     for old, new in zip(before, after, strict=True):

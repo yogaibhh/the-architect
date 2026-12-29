@@ -1,7 +1,6 @@
 // Lists everything a visitor can really see: text, controls and images.
 // "Really" means that it has a size, is not transparent, and that a click in its middle hits it.
 () => {
-  const squeeze = (text) => (text ?? "").replace(/\s+/g, " ").trim();
   const paint = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   const rgba = (color) => {
     paint.clearRect(0, 0, 1, 1);
@@ -64,13 +63,9 @@
       }
     }
     if (element.matches("a[href], button, input, select, textarea, summary, [role=button], [role=link], [contenteditable=true]")) {
-      const inner = [...element.querySelectorAll("img[alt]")].map((image) => image.alt).join(" ");
-      const name = squeeze(element.innerText) || squeeze(inner);
-      const target = element.getAttribute("href") ?? element.getAttribute("type") ?? "";
-      const state = element.disabled || element.ariaDisabled === "true" ? " (disabled)" : "";
+      const { key, label } = describeControl(element);
       const box = reach(element, () => element.getClientRects()[0]);
-      const tag = element.tagName.toLowerCase();
-      if (box) add("control", element, `${tag} ${name} ${target}${state}`, name || `${tag} ${target}`, box);
+      if (box) add("control", element, key, label, box);
     }
     if (element.matches("img, canvas, video, svg") && !element.parentElement.closest("svg")) {
       const box = reach(element, () => element.getBoundingClientRect());

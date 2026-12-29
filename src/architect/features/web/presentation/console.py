@@ -10,7 +10,7 @@ from rich.markup import escape
 from architect.features.web.domain.audits import NAMING, SUPPORTED
 from architect.features.web.domain.models import WebFinding
 
-CHECKS = ("Scope", "Static", "Tests", "Page content", "Goal", "Design")
+CHECKS = ("Scope", "Static", "Tests", "Page content", "Goal", "Design", "In use")
 
 
 def show_findings(findings: Sequence[WebFinding], commit: str, console: Console) -> None:

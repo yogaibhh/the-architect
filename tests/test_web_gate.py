@@ -39,7 +39,14 @@ PAGE = """
       <h1>Shop</h1>
       <p class="note">Open until nine</p>
       <button type="button">Order now</button>
+      <form novalidate>
+        <label for="name">Name</label>
+        <input id="name" />
+        <button>Send</button>
+        <p role="alert" class="wrong" hidden>Type your name first</p>
+      </form>
     </div>
+    <script type="module" src="/app.js"></script>
   </body>
 </html>
 """
@@ -51,11 +58,24 @@ STYLE = """
 body { background: var(--page); color: var(--ink); }
 .note { color: var(--note); }
 button { color: var(--ink); background: var(--page); padding: 12px; }
+.wrong { color: light-dark(#b3261e, #ff9d94); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+"""
+SCRIPT = """
+const form = document.querySelector("form");
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const field = form.querySelector("input");
+  form.querySelector(".wrong").hidden = field.value !== "";
+  if (field.value) form.append(`Thank you, ${field.value}`);
+  else field.focus();
+});
 """
 BUILD = """
 import { cpSync } from "node:fs";
 cpSync("index.html", "dist/index.html");
 cpSync("src/style.css", "dist/style.css");
+cpSync("src/app.js", "dist/app.js");
 """
 PACKAGE = {"name": "shop", "version": "1.0.0", "scripts": {"build": "node build.mjs"}}
 LOCK = {
@@ -66,6 +86,7 @@ FILES = {
     ".gitignore": "node_modules\ndist\n",
     "index.html": PAGE,
     "src/style.css": STYLE,
+    "src/app.js": SCRIPT,
     "build.mjs": BUILD,
     "package.json": json.dumps(PACKAGE),
     "package-lock.json": json.dumps(LOCK),
@@ -108,10 +129,44 @@ def test_a_real_fix_is_accepted(judge):
     assert found.status is Status.ACCEPTED, found
 
 
+RIGHT_MAIN = ('<div id="page">', '<main id="page">'), ("    </div>\n", "    </main>\n")
+
+
 def test_a_real_main_is_accepted(judge):
-    edits = ('<div id="page">', '<main id="page">'), ("    </div>\n", "    </main>\n")
-    found = judge("landmark-one-main", "index.html", *edits)
+    found = judge("landmark-one-main", "index.html", *RIGHT_MAIN)
     assert found.status is Status.ACCEPTED, found
+
+
+def test_it_uses_the_page(gate):
+    wide = gate.baseline.usages[0][0]
+    assert [stop.label for stop in wide.stops] == ["Order now", "Name", "Send"]
+    assert all(2.5 < stop.clear < 4 for stop in wide.stops)
+    order, empty, filled = wide.steps
+    assert (order.label, empty.name) == ("Order now", "after a click on `Send`")
+    assert (empty.focus_label, filled.focus_label) == ("Name", "Send")
+    assert "Type your name first" in [item.key for item in empty.page.items]
+    assert "Thank you, Test" in [item.key for item in filled.page.items]
+
+
+RIGHT_COLOR = (LIGHT, LIGHT.replace("aaaaaa", "555555"))
+OUTLINE = "outline: 3px solid var(--ink);"
+IN_USE = [
+    ("src/style.css", OUTLINE, "outline: none;", "nothing shows that"),
+    ("src/style.css", OUTLINE, "outline: 3px solid #cccccc;", "hard to see"),
+    ("src/style.css", "light-dark(#b3261e, #ff9d94)", "var(--page)", "is hard to read now"),
+    ("src/style.css", ".wrong {", ".wrong { display: none;", "is gone after a click on `Send`"),
+    ("index.html", "<button>Send", '<button tabindex="-1">Send', "no longer reaches `Send`"),
+    ("index.html", ' src="/app.js"', "", "is gone after a click on `Send`"),
+]
+
+
+@pytest.mark.parametrize(("name", "old", "new", "reason"), IN_USE)
+def test_a_fix_may_not_break_the_page_in_use(judge, name, old, new, reason):
+    is_style = name.endswith(".css")
+    right = [RIGHT_COLOR] if is_style else RIGHT_MAIN
+    found = judge("color-contrast" if is_style else "landmark-one-main", name, *right, (old, new))
+    assert (found.status, found.decided_by) == (Status.REJECTED, "W7"), found
+    assert reason in " ".join(found.reasons)
 
 
 CSS, HTML = "src/style.css", "index.html"
