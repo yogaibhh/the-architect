@@ -5,8 +5,10 @@ file named by ARCHITECT_OUT, written once at the very end. A missing file means 
 """
 
 import atexit
+import errno
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.normcase(os.path.realpath(os.environ["ARCHITECT_ROOT"])) + os.sep
@@ -81,7 +83,39 @@ def _guard_network(event, args):
             raise ConnectionRefusedError("the gate blocks connections to other computers")
 
 
+def _guard_windows(event, args):
+    """Stop tests from opening a file in another program, such as an editor or a browser.
+
+    Windows does that when a test runs a script it has no interpreter for, like `hook.sh`. The
+    window then stays open, and the test waits until somebody closes it.
+    """
+    target = None
+    if event in ("os.startfile", "webbrowser.open"):
+        target = args[0]
+    elif os.name == "nt" and event == "os.system":
+        target = _document(os.fsdecode(args[0]), None)
+    elif os.name == "nt" and event == "subprocess.Popen" and isinstance(args[1], str):
+        shell = re.search(r"cmd(?:\.exe)?\"? /[ck] (.+)", args[1], re.IGNORECASE | re.DOTALL)
+        target = _document(shell[1], args[2]) if shell else None
+    if target:
+        raise OSError(errno.ENOEXEC, "the gate does not open files in other programs", str(target))
+
+
+def _document(command, folder):
+    """The file this shell command would open, or None if it starts a program."""
+    command = command.strip()
+    programs = os.environ.get("PATHEXT", ".COM;.EXE;.BAT;.CMD").lower().split(";")
+    # The shell drops one pair of quotes around the whole command, so try both readings.
+    for text in (command, command[1:-1] if command[:1] == command[-1:] == '"' else ""):
+        name = text[1:].partition('"')[0] if text[:1] == '"' else text.partition(" ")[0]
+        path = os.path.join(folder or os.getcwd(), name)
+        if name and os.path.isfile(path) and os.path.splitext(path)[1].lower() not in programs:
+            return path
+    return None
+
+
 sys.addaudithook(_guard_network)
+sys.addaudithook(_guard_windows)
 _MONITOR.use_tool_id(_TOOL, "architect")
 _MONITOR.register_callback(_TOOL, _MONITOR.events.LINE, _on_line)
 _MONITOR.register_callback(_TOOL, _MONITOR.events.PY_START, _on_start)

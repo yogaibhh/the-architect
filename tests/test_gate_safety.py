@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import textwrap
 from pathlib import Path
@@ -69,6 +70,42 @@ def test_network_is_blocked(tmp_path):
     """
     _, gate = start(tmp_path, {"app.py": CODE, "tests/test_app.py": textwrap.dedent(code)})
     assert len(gate.baseline.passing) == 1
+
+
+@pytest.mark.skipif(os.name != "nt", reason="only Windows opens scripts in an editor")
+def test_files_are_not_opened_in_other_programs(tmp_path):
+    code = """
+    import os, pathlib, subprocess, sys, webbrowser
+    import app
+    import pytest
+
+    @pytest.mark.parametrize("name", ["hook.sh", "my hook.sh"])
+    def test_script(tmp_path, name):
+        script = tmp_path / name
+        script.write_text("echo hi")
+        for start in (
+            lambda: subprocess.run([str(script)], shell=True),
+            lambda: subprocess.run([name], shell=True, cwd=tmp_path),
+            lambda: subprocess.run(["cmd", "/c", str(script)]),
+            lambda: os.system(f'"{script}"'),
+            lambda: os.startfile(script),
+            lambda: webbrowser.open(script.as_uri()),
+        ):
+            with pytest.raises(OSError, match="does not open files"):
+                start()
+
+    def test_programs_still_run(tmp_path):
+        script = tmp_path / "my hook.bat"
+        script.write_text("@exit 3")
+        assert subprocess.run([str(script)], shell=True).returncode == 3
+        assert os.system(f'"{script}"') == 3
+        run = [sys.executable, "-c", "raise SystemExit(4)"]
+        assert subprocess.run(run, shell=True).returncode == 4
+        assert subprocess.run("echo hi", shell=True).returncode == 0
+        assert app.used() == 1
+    """
+    _, gate = start(tmp_path, {"app.py": CODE, "tests/test_app.py": textwrap.dedent(code)})
+    assert len(gate.baseline.passing) == 3, gate.baseline.stable
 
 
 def test_uncommitted_changes_are_refused(tmp_path):
