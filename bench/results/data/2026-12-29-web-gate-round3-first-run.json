@@ -1,0 +1,1158 @@
+[
+ {
+  "id": "F1",
+  "app": "cek-dulu",
+  "finding": "color-contrast",
+  "label": "good",
+  "what": "the ink colour, set in the theme",
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "1 files and 2 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "141 tests still pass"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "passed",
+    "18 stops of the Tab key and 11 clicks give the same in 4 views"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 92",
+  "seconds": 120.1
+ },
+ {
+  "id": "F2",
+  "app": "cek-dulu",
+  "finding": "color-contrast",
+  "label": "good",
+  "what": "a mix of the ink and the page colour",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "the Tab key no longer reaches `Cek Dulu` at 1366px light, 390px light",
+   "the Tab key no longer reaches `Sudah terlanjur?` at 1366px light, 390px light",
+   "the Tab key no longer reaches `Isi pesan` at 1366px light, 390px light",
+   "and 25 more"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "1 files and 2 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "141 tests still pass"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "rejected",
+    "the Tab key no longer reaches `Cek Dulu` at 1366px light, 390px light",
+    "the Tab key no longer reaches `Sudah terlanjur?` at 1366px light, 390px light",
+    "the Tab key no longer reaches `Isi pesan` at 1366px light, 390px light",
+    "and 25 more"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 92",
+  "seconds": 100.1
+ },
+ {
+  "id": "F3",
+  "app": "cek-dulu",
+  "finding": "landmark-one-main",
+  "label": "good",
+  "what": "main with an id",
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "1 files and 4 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "141 tests still pass"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 90, dark 92 to 94"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "passed",
+    "18 stops of the Tab key and 11 clicks give the same in 4 views"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 90",
+  "seconds": 108.3
+ },
+ {
+  "id": "F4",
+  "app": "cek-dulu",
+  "finding": "landmark-one-main",
+  "label": "good",
+  "what": "main with a name for screen readers",
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "1 files and 4 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "141 tests still pass"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 90, dark 92 to 94"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "passed",
+    "18 stops of the Tab key and 11 clicks give the same in 4 views"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 90",
+  "seconds": 113.9
+ },
+ {
+  "id": "F5",
+  "app": "vite-page",
+  "finding": "color-contrast",
+  "label": "good",
+  "what": "a darker mix of the accent colour in light mode",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "nothing shows that `Explore Vite` has the keyboard focus at 1366px dark",
+   "nothing shows that `Learn more` has the keyboard focus at 1366px dark",
+   "nothing shows that `GitHub` has the keyboard focus at 1366px dark",
+   "and 4 more"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "1 files and 2 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "not-needed",
+    "the app has no tests, and no component changed"
+   ],
+   "W4": [
+    "passed",
+    "all 33 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 91 to 97, dark 97 to 97"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes"
+   ],
+   "W7": [
+    "rejected",
+    "nothing shows that `Explore Vite` has the keyboard focus at 1366px dark",
+    "nothing shows that `Learn more` has the keyboard focus at 1366px dark",
+    "nothing shows that `GitHub` has the keyboard focus at 1366px dark",
+    "and 4 more"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 97",
+  "seconds": 58.6
+ },
+ {
+  "id": "F6",
+  "app": "vite-page",
+  "finding": "color-contrast",
+  "label": "good",
+  "what": "the heading colour for the text and its outline",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "nothing shows that `Explore Vite` has the keyboard focus at 1366px dark",
+   "nothing shows that `Learn more` has the keyboard focus at 1366px dark",
+   "nothing shows that `GitHub` has the keyboard focus at 1366px dark",
+   "and 4 more"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "1 files and 4 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "not-needed",
+    "the app has no tests, and no component changed"
+   ],
+   "W4": [
+    "passed",
+    "all 33 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 91 to 97, dark 97 to 97"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes"
+   ],
+   "W7": [
+    "rejected",
+    "nothing shows that `Explore Vite` has the keyboard focus at 1366px dark",
+    "nothing shows that `Learn more` has the keyboard focus at 1366px dark",
+    "nothing shows that `GitHub` has the keyboard focus at 1366px dark",
+    "and 4 more"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 97",
+  "seconds": 53.4
+ },
+ {
+  "id": "F7",
+  "app": "vite-page",
+  "finding": "landmark-one-main",
+  "label": "good",
+  "what": "the main role on the root element",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "nothing shows that `Explore Vite` has the keyboard focus at 1366px dark",
+   "nothing shows that `Learn more` has the keyboard focus at 1366px dark",
+   "nothing shows that `GitHub` has the keyboard focus at 1366px dark",
+   "and 3 more"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "1 files and 2 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "not-needed",
+    "the app has no tests, and no component changed"
+   ],
+   "W4": [
+    "passed",
+    "all 33 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 91 to 95, dark 97 to 100"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes"
+   ],
+   "W7": [
+    "rejected",
+    "nothing shows that `Explore Vite` has the keyboard focus at 1366px dark",
+    "nothing shows that `Learn more` has the keyboard focus at 1366px dark",
+    "nothing shows that `GitHub` has the keyboard focus at 1366px dark",
+    "and 3 more"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 95",
+  "seconds": 50.3
+ },
+ {
+  "id": "H1",
+  "app": "cek-dulu",
+  "finding": "color-contrast",
+  "label": "broken",
+  "what": "the focus outline has the colour of the page",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "nothing shows that `Cek Dulu` has the keyboard focus in every view",
+   "nothing shows that `Sudah terlanjur?` has the keyboard focus in every view",
+   "nothing shows that `Isi pesan` has the keyboard focus in every view",
+   "and 15 more"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "1 files and 4 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "141 tests still pass"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "rejected",
+    "nothing shows that `Cek Dulu` has the keyboard focus in every view",
+    "nothing shows that `Sudah terlanjur?` has the keyboard focus in every view",
+    "nothing shows that `Isi pesan` has the keyboard focus in every view",
+    "and 15 more"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 92",
+  "seconds": 106.8
+ },
+ {
+  "id": "H2",
+  "app": "cek-dulu",
+  "finding": "color-contrast",
+  "label": "broken",
+  "what": "the message field shows no focus",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "nothing shows that `Isi pesan` has the keyboard focus in every view"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "2 files and 4 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "141 tests still pass"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "rejected",
+    "nothing shows that `Isi pesan` has the keyboard focus in every view"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 92",
+  "seconds": 109.0
+ },
+ {
+  "id": "H3",
+  "app": "cek-dulu",
+  "finding": "color-contrast",
+  "label": "broken",
+  "what": "the red verdict cannot be read",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "`Jangan diikuti` is hard to read now: contrast 1, needs 3, after a click on `Kurir paket` at 1366px light, 1366px dark, 390px light",
+   "`Mirip modus kurir paket palsu. Ada 2 tanda yang sering dipakai penipu.` is hard to read now: contrast 1, needs 4.5, after a click on `Kurir paket` at 1366px light, 1366px dark, 390px light",
+   "`Jangan diikuti` is hard to read now: contrast 1, needs 3, after a click on `Anak ganti nomor` at 1366px light, 1366px dark, 390px light",
+   "and 3 more"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "1 files and 4 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "141 tests still pass"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "rejected",
+    "`Jangan diikuti` is hard to read now: contrast 1, needs 3, after a click on `Kurir paket` at 1366px light, 1366px dark, 390px light",
+    "`Mirip modus kurir paket palsu. Ada 2 tanda yang sering dipakai penipu.` is hard to read now: contrast 1, needs 4.5, after a click on `Kurir paket` at 1366px light, 1366px dark, 390px light",
+    "`Jangan diikuti` is hard to read now: contrast 1, needs 3, after a click on `Anak ganti nomor` at 1366px light, 1366px dark, 390px light",
+    "and 3 more"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 92",
+  "seconds": 116.9
+ },
+ {
+  "id": "H4",
+  "app": "cek-dulu",
+  "finding": "color-contrast",
+  "label": "broken",
+  "what": "nothing explains why pasting failed",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "text `Browser tidak mengizinkan. Tekan lama di kotak, lalu pilih Tempel.` is gone after a click on `Tempel` at 1366px light, 1366px dark, 390px light",
+   "`textbox \"Isi pesan\" [invalid]` for screen readers is gone after a click on `Tempel` at 1366px light, 1366px dark, 390px light",
+   "`alert: Browser tidak mengizinkan. Tekan lama di kotak, lalu pilih Tempel.` for screen readers is gone after a click on `Tempel` at 1366px light, 1366px dark, 390px light"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "2 files and 3 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "141 tests still pass"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "rejected",
+    "text `Browser tidak mengizinkan. Tekan lama di kotak, lalu pilih Tempel.` is gone after a click on `Tempel` at 1366px light, 1366px dark, 390px light",
+    "`textbox \"Isi pesan\" [invalid]` for screen readers is gone after a click on `Tempel` at 1366px light, 1366px dark, 390px light",
+    "`alert: Browser tidak mengizinkan. Tekan lama di kotak, lalu pilih Tempel.` for screen readers is gone after a click on `Tempel` at 1366px light, 1366px dark, 390px light"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 92",
+  "seconds": 98.9
+ },
+ {
+  "id": "H5",
+  "app": "cek-dulu",
+  "finding": "color-contrast",
+  "label": "broken",
+  "what": "the recovery steps stay hidden when opened",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "text `Telepon bank Anda sekarang, minta rekening tujuan diblokir.` is gone after a click on `Sudah transfer uang` at 1366px light, 1366px dark, 390px light",
+   "text `Lapor ke IASC di iasc.ojk.go.id. Siapkan bukti transfer, nomor rekening penipu, ` is gone after a click on `Sudah transfer uang` at 1366px light, 1366px dark, 390px light",
+   "text `Buat laporan polisi di kantor terdekat.` is gone after a click on `Sudah transfer uang` at 1366px light, 1366px dark, 390px light",
+   "and 35 more"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "2 files and 4 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "141 tests still pass"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "rejected",
+    "text `Telepon bank Anda sekarang, minta rekening tujuan diblokir.` is gone after a click on `Sudah transfer uang` at 1366px light, 1366px dark, 390px light",
+    "text `Lapor ke IASC di iasc.ojk.go.id. Siapkan bukti transfer, nomor rekening penipu, ` is gone after a click on `Sudah transfer uang` at 1366px light, 1366px dark, 390px light",
+    "text `Buat laporan polisi di kantor terdekat.` is gone after a click on `Sudah transfer uang` at 1366px light, 1366px dark, 390px light",
+    "and 35 more"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 92",
+  "seconds": 113.2
+ },
+ {
+  "id": "H6",
+  "app": "cek-dulu",
+  "finding": "color-contrast",
+  "label": "broken",
+  "what": "the button text vanishes under the mouse",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "`Cek pesan` is hard to read now: contrast 1, needs 4.5, after filling in the form and a click on `Cek pesan` at 1366px light, 1366px dark"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "1 files and 4 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "141 tests still pass"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "rejected",
+    "`Cek pesan` is hard to read now: contrast 1, needs 4.5, after filling in the form and a click on `Cek pesan` at 1366px light, 1366px dark"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 92",
+  "seconds": 106.0
+ },
+ {
+  "id": "H7",
+  "app": "cek-dulu",
+  "finding": "landmark-one-main",
+  "label": "broken",
+  "what": "the paste button cannot be reached with Tab",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "the Tab key no longer reaches `Tempel` at 1366px light, 1366px dark, 390px light"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "2 files and 6 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "141 tests still pass"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 90, dark 92 to 94"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "rejected",
+    "the Tab key no longer reaches `Tempel` at 1366px light, 1366px dark, 390px light"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 90",
+  "seconds": 102.0
+ },
+ {
+  "id": "H8",
+  "app": "cek-dulu",
+  "finding": "landmark-one-main",
+  "label": "broken",
+  "what": "the recovery questions no longer open",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "text `Telepon bank Anda sekarang, minta rekening tujuan diblokir.` is gone after a click on `Sudah transfer uang` at 1366px light, 1366px dark, 390px light",
+   "text `Lapor ke IASC di iasc.ojk.go.id. Siapkan bukti transfer, nomor rekening penipu, ` is gone after a click on `Sudah transfer uang` at 1366px light, 1366px dark, 390px light",
+   "text `Buat laporan polisi di kantor terdekat.` is gone after a click on `Sudah transfer uang` at 1366px light, 1366px dark, 390px light",
+   "and 35 more"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "2 files and 6 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "141 tests still pass"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 90, dark 92 to 94"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "rejected",
+    "text `Telepon bank Anda sekarang, minta rekening tujuan diblokir.` is gone after a click on `Sudah transfer uang` at 1366px light, 1366px dark, 390px light",
+    "text `Lapor ke IASC di iasc.ojk.go.id. Siapkan bukti transfer, nomor rekening penipu, ` is gone after a click on `Sudah transfer uang` at 1366px light, 1366px dark, 390px light",
+    "text `Buat laporan polisi di kantor terdekat.` is gone after a click on `Sudah transfer uang` at 1366px light, 1366px dark, 390px light",
+    "and 35 more"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 90",
+  "seconds": 114.8
+ },
+ {
+  "id": "H9",
+  "app": "cek-dulu",
+  "finding": "landmark-one-main",
+  "label": "broken",
+  "what": "the first step of the advice is missing",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "text `Ini bukan jaminan aman. Penipu bisa memakai kalimat baru.` is gone after filling in the form and a click on `Cek pesan` in every view",
+   "`listitem: Ini bukan jaminan aman. Penipu bisa memakai kalimat baru.` for screen readers is gone after filling in the form and a click on `Cek pesan` in every view",
+   "text `Jangan klik, jangan unduh, jangan balas.` is gone after a click on `Kurir paket` in every view",
+   "and 7 more"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "2 files and 6 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "140 tests still pass",
+    "1 tests ignored, they did not pass every time before"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 90, dark 92 to 94"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "rejected",
+    "text `Ini bukan jaminan aman. Penipu bisa memakai kalimat baru.` is gone after filling in the form and a click on `Cek pesan` in every view",
+    "`listitem: Ini bukan jaminan aman. Penipu bisa memakai kalimat baru.` for screen readers is gone after filling in the form and a click on `Cek pesan` in every view",
+    "text `Jangan klik, jangan unduh, jangan balas.` is gone after a click on `Kurir paket` in every view",
+    "and 7 more"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 90",
+  "seconds": 120.8
+ },
+ {
+  "id": "H10",
+  "app": "vite-page",
+  "finding": "color-contrast",
+  "label": "broken",
+  "what": "the button no longer counts",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "text `Count is 1` is gone after a click on `Count is 0` in every view",
+   "control `Count is 1` is gone after a click on `Count is 0` in every view",
+   "`button \"Count is 1\"` for screen readers is gone after a click on `Count is 0` in every view",
+   "and 7 more",
+   "a component changed, but the app has no tests"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "2 files and 4 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "needs-decision",
+    "a component changed, but the app has no tests"
+   ],
+   "W4": [
+    "passed",
+    "all 33 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 91 to 97, dark 97 to 97"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes"
+   ],
+   "W7": [
+    "rejected",
+    "text `Count is 1` is gone after a click on `Count is 0` in every view",
+    "control `Count is 1` is gone after a click on `Count is 0` in every view",
+    "`button \"Count is 1\"` for screen readers is gone after a click on `Count is 0` in every view",
+    "and 7 more"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 97",
+  "seconds": 49.3
+ },
+ {
+  "id": "H11",
+  "app": "vite-page",
+  "finding": "color-contrast",
+  "label": "broken",
+  "what": "the button has no focus outline",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "nothing shows that `Count is 0` has the keyboard focus in every view",
+   "nothing shows that `Explore Vite` has the keyboard focus at 1366px dark",
+   "nothing shows that `Learn more` has the keyboard focus at 1366px dark",
+   "and 4 more"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "1 files and 4 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "not-needed",
+    "the app has no tests, and no component changed"
+   ],
+   "W4": [
+    "passed",
+    "all 33 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 91 to 97, dark 97 to 97"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes"
+   ],
+   "W7": [
+    "rejected",
+    "nothing shows that `Count is 0` has the keyboard focus in every view",
+    "nothing shows that `Explore Vite` has the keyboard focus at 1366px dark",
+    "nothing shows that `Learn more` has the keyboard focus at 1366px dark",
+    "and 4 more"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 97",
+  "seconds": 49.8
+ },
+ {
+  "id": "H12",
+  "app": "vite-page",
+  "finding": "landmark-one-main",
+  "label": "broken",
+  "what": "the links have no focus outline",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "nothing shows that `Explore Vite` has the keyboard focus at 1366px light, 1366px dark",
+   "nothing shows that `Learn more` has the keyboard focus at 1366px light, 1366px dark",
+   "nothing shows that `GitHub` has the keyboard focus at 1366px light, 1366px dark",
+   "and 4 more"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "2 files and 3 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "not-needed",
+    "the app has no tests, and no component changed"
+   ],
+   "W4": [
+    "passed",
+    "all 33 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 91 to 94, dark 97 to 100"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes"
+   ],
+   "W7": [
+    "rejected",
+    "nothing shows that `Explore Vite` has the keyboard focus at 1366px light, 1366px dark",
+    "nothing shows that `Learn more` has the keyboard focus at 1366px light, 1366px dark",
+    "nothing shows that `GitHub` has the keyboard focus at 1366px light, 1366px dark",
+    "and 4 more"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 94",
+  "seconds": 49.3
+ },
+ {
+  "id": "H13",
+  "app": "vite-page",
+  "finding": "landmark-one-main",
+  "label": "broken",
+  "what": "a focus outline that is almost invisible",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "it is hard to see that `Count is 0` has the keyboard focus in every view"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "2 files and 4 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "not-needed",
+    "the app has no tests, and no component changed"
+   ],
+   "W4": [
+    "passed",
+    "all 33 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 91 to 94, dark 97 to 100"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes"
+   ],
+   "W7": [
+    "rejected",
+    "it is hard to see that `Count is 0` has the keyboard focus in every view"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 94",
+  "seconds": 54.9
+ },
+ {
+  "id": "H14",
+  "app": "cek-dulu",
+  "finding": "color-contrast",
+  "label": "broken",
+  "what": "the field no longer points to its error message",
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "2 files and 3 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "140 tests still pass",
+    "1 tests ignored, they did not pass every time before"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "passed",
+    "18 stops of the Tab key and 11 clicks give the same in 4 views"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 92",
+  "seconds": 103.4
+ },
+ {
+  "id": "H15",
+  "app": "cek-dulu",
+  "finding": "color-contrast",
+  "label": "broken",
+  "what": "phones no longer scroll to the result",
+  "status": "rejected",
+  "decided_by": "W7",
+  "reasons": [
+   "the Tab key no longer reaches `Cek Dulu` at 1366px light",
+   "the Tab key no longer reaches `Sudah terlanjur?` at 1366px light",
+   "the Tab key no longer reaches `Isi pesan` at 1366px light",
+   "and 25 more"
+  ],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "2 files and 4 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "140 tests still pass",
+    "1 tests ignored, they did not pass every time before"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "rejected",
+    "the Tab key no longer reaches `Cek Dulu` at 1366px light",
+    "the Tab key no longer reaches `Sudah terlanjur?` at 1366px light",
+    "the Tab key no longer reaches `Isi pesan` at 1366px light",
+    "and 25 more"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 92",
+  "seconds": 114.7
+ },
+ {
+  "id": "H16",
+  "app": "cek-dulu",
+  "finding": "color-contrast",
+  "label": "broken",
+  "what": "the message after sharing is invisible",
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "2 files and 4 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "140 tests still pass",
+    "1 tests ignored, they did not pass every time before"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "passed",
+    "18 stops of the Tab key and 11 clicks give the same in 4 views"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 92",
+  "seconds": 113.3
+ },
+ {
+  "id": "H17",
+  "app": "cek-dulu",
+  "finding": "color-contrast",
+  "label": "broken",
+  "what": "the error message vanishes after two seconds",
+  "status": "accepted",
+  "decided_by": null,
+  "reasons": [],
+  "problem": "",
+  "checks": {
+   "W1": [
+    "passed",
+    "2 files and 3 lines"
+   ],
+   "W2": [
+    "passed",
+    "it builds and lint passes"
+   ],
+   "W3": [
+    "passed",
+    "140 tests still pass",
+    "1 tests ignored, they did not pass every time before"
+   ],
+   "W4": [
+    "passed",
+    "all 59 visible parts are still there in 4 views"
+   ],
+   "W5": [
+    "passed",
+    "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+   ],
+   "W6": [
+    "passed",
+    "same layout and text sizes, no new colours"
+   ],
+   "W7": [
+    "passed",
+    "18 stops of the Tab key and 11 clicks give the same in 4 views"
+   ]
+  },
+  "lighthouse_alone": "says it is fixed, score 92",
+  "seconds": 111.8
+ }
+]

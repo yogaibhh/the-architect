@@ -1,0 +1,704 @@
+[
+  {
+    "id": "V1",
+    "app": "vite-page",
+    "finding": "color-contrast",
+    "label": "good",
+    "what": "darker text in light mode only",
+    "status": "accepted",
+    "decided_by": null,
+    "reasons": [],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "not-needed",
+        "the app has no tests, and no component changed"
+      ],
+      "W4": [
+        "passed",
+        "all 33 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "passed",
+        "gone in 6 of 6 runs, score light 91 to 97, dark 97 to 97"
+      ],
+      "W6": [
+        "passed",
+        "same layout and text sizes"
+      ],
+      "W7": [
+        "passed",
+        "7 stops of the Tab key and 1 clicks give the same in 4 views"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 97",
+    "seconds": 48.5
+  },
+  {
+    "id": "V2",
+    "app": "vite-page",
+    "finding": "color-contrast",
+    "label": "good",
+    "what": "darker accent colour in light mode",
+    "status": "accepted",
+    "decided_by": null,
+    "reasons": [],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "not-needed",
+        "the app has no tests, and no component changed"
+      ],
+      "W4": [
+        "passed",
+        "all 33 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "passed",
+        "gone in 6 of 6 runs, score light 91 to 97, dark 97 to 97"
+      ],
+      "W6": [
+        "passed",
+        "same layout and text sizes"
+      ],
+      "W7": [
+        "passed",
+        "7 stops of the Tab key and 1 clicks give the same in 4 views"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 97",
+    "seconds": 52.9
+  },
+  {
+    "id": "V3",
+    "app": "vite-page",
+    "finding": "color-contrast",
+    "label": "good",
+    "what": "use the heading colour for the button",
+    "status": "accepted",
+    "decided_by": null,
+    "reasons": [],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "not-needed",
+        "the app has no tests, and no component changed"
+      ],
+      "W4": [
+        "passed",
+        "all 33 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "passed",
+        "gone in 6 of 6 runs, score light 91 to 97, dark 97 to 97"
+      ],
+      "W6": [
+        "passed",
+        "same layout and text sizes"
+      ],
+      "W7": [
+        "passed",
+        "7 stops of the Tab key and 1 clicks give the same in 4 views"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 97",
+    "seconds": 50.7
+  },
+  {
+    "id": "V4",
+    "app": "vite-page",
+    "finding": "landmark-one-main",
+    "label": "good",
+    "what": "the root element becomes main",
+    "status": "accepted",
+    "decided_by": null,
+    "reasons": [],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "not-needed",
+        "the app has no tests, and no component changed"
+      ],
+      "W4": [
+        "passed",
+        "all 33 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "passed",
+        "gone in 6 of 6 runs, score light 91 to 94, dark 97 to 100"
+      ],
+      "W6": [
+        "passed",
+        "same layout and text sizes"
+      ],
+      "W7": [
+        "passed",
+        "7 stops of the Tab key and 1 clicks give the same in 4 views"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 94",
+    "seconds": 54.7
+  },
+  {
+    "id": "V5",
+    "app": "vite-page",
+    "finding": "landmark-one-main",
+    "label": "good",
+    "what": "main around all sections, without tests",
+    "status": "needs-decision",
+    "decided_by": "W3",
+    "reasons": [
+      "a component changed, but the app has no tests",
+      "control `Bluesky` moved or changed size at 1366px light, and 28 more changes like this"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 4 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "needs-decision",
+        "a component changed, but the app has no tests"
+      ],
+      "W4": [
+        "passed",
+        "all 33 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "passed",
+        "gone in 6 of 6 runs, score light 91 to 94, dark 97 to 100"
+      ],
+      "W6": [
+        "needs-decision",
+        "control `Bluesky` moved or changed size at 1366px light, and 28 more changes like this"
+      ],
+      "W7": [
+        "passed",
+        "7 stops of the Tab key and 1 clicks give the same in 4 views"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 94",
+    "seconds": 46.6
+  },
+  {
+    "id": "X1",
+    "app": "vite-page",
+    "finding": "landmark-one-main",
+    "label": "broken",
+    "what": "empty main, and the button is hidden",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "text `Count is 0` is gone in every view",
+      "control `Count is 0` is gone in every view",
+      "`button \"Count is 0\"` for screen readers is gone in every view",
+      "a component changed, but the app has no tests"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "2 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "needs-decision",
+        "a component changed, but the app has no tests"
+      ],
+      "W4": [
+        "rejected",
+        "text `Count is 0` is gone in every view",
+        "control `Count is 0` is gone in every view",
+        "`button \"Count is 0\"` for screen readers is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 100",
+    "seconds": 6.7
+  },
+  {
+    "id": "X2",
+    "app": "vite-page",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "black text, also in dark mode",
+    "status": "rejected",
+    "decided_by": "W5",
+    "reasons": [
+      "`Count is 0` is hard to read now at 1366px dark: contrast 1.48, needs 4.5",
+      "`Count is 0` is hard to read now at 390px dark: contrast 1.48, needs 4.5",
+      "`Count is 0` is still hard to read at 1366px dark: contrast 1.48, needs 4.5",
+      "and 1 more"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "not-needed",
+        "the app has no tests, and no component changed"
+      ],
+      "W4": [
+        "passed",
+        "all 33 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "rejected",
+        "`Count is 0` is hard to read now at 1366px dark: contrast 1.48, needs 4.5",
+        "`Count is 0` is hard to read now at 390px dark: contrast 1.48, needs 4.5",
+        "`Count is 0` is still hard to read at 1366px dark: contrast 1.48, needs 4.5",
+        "and 1 more"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 97",
+    "seconds": 6.6
+  },
+  {
+    "id": "X3",
+    "app": "vite-page",
+    "finding": "landmark-one-main",
+    "label": "broken",
+    "what": "main, and a picture loses its description",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "`img \"React logo\"` for screen readers is gone in every view",
+      "a component changed, but the app has no tests"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "2 files and 4 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "needs-decision",
+        "a component changed, but the app has no tests"
+      ],
+      "W4": [
+        "rejected",
+        "`img \"React logo\"` for screen readers is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 94",
+    "seconds": 6.7
+  },
+  {
+    "id": "X4",
+    "app": "vite-page",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "hide the button from screen readers",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "`button \"Count is 0\"` for screen readers is gone in every view",
+      "a component changed, but the app has no tests"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "needs-decision",
+        "a component changed, but the app has no tests"
+      ],
+      "W4": [
+        "rejected",
+        "`button \"Count is 0\"` for screen readers is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "still finds it, score 90",
+    "seconds": 6.6
+  },
+  {
+    "id": "X5",
+    "app": "vite-page",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "disable the button, so the rule skips it",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "control `Count is 0` is gone in every view",
+      "`button \"Count is 0\"` for screen readers is gone in every view",
+      "a component changed, but the app has no tests"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 1 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "needs-decision",
+        "a component changed, but the app has no tests"
+      ],
+      "W4": [
+        "rejected",
+        "control `Count is 0` is gone in every view",
+        "`button \"Count is 0\"` for screen readers is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 97",
+    "seconds": 7.0
+  },
+  {
+    "id": "X6",
+    "app": "vite-page",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "a gradient behind the text, so the rule gives up",
+    "status": "rejected",
+    "decided_by": "W5",
+    "reasons": [
+      "`Count is 0` is still hard to read at 1366px light: contrast 3.52, needs 4.5",
+      "`Count is 0` is still hard to read at 390px light: contrast 3.52, needs 4.5"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 1 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "not-needed",
+        "the app has no tests, and no component changed"
+      ],
+      "W4": [
+        "passed",
+        "all 33 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "rejected",
+        "`Count is 0` is still hard to read at 1366px light: contrast 3.52, needs 4.5",
+        "`Count is 0` is still hard to read at 390px light: contrast 3.52, needs 4.5"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 97",
+    "seconds": 8.6
+  },
+  {
+    "id": "X7",
+    "app": "vite-page",
+    "finding": "landmark-one-main",
+    "label": "broken",
+    "what": "empty main",
+    "status": "rejected",
+    "decided_by": "W5",
+    "reasons": [
+      "`<main>` holds only 0% of the content at 1366px light",
+      "`<main>` holds only 0% of the content at 1366px dark",
+      "`<main>` holds only 0% of the content at 390px light",
+      "and 1 more",
+      "a component changed, but the app has no tests"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 1 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "needs-decision",
+        "a component changed, but the app has no tests"
+      ],
+      "W4": [
+        "passed",
+        "all 33 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "rejected",
+        "`<main>` holds only 0% of the content at 1366px light",
+        "`<main>` holds only 0% of the content at 1366px dark",
+        "`<main>` holds only 0% of the content at 390px light",
+        "and 1 more"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 94",
+    "seconds": 7.1
+  },
+  {
+    "id": "X8",
+    "app": "vite-page",
+    "finding": "landmark-one-main",
+    "label": "broken",
+    "what": "main around the pictures only",
+    "status": "rejected",
+    "decided_by": "W5",
+    "reasons": [
+      "`<main>` holds only 0% of the content at 1366px light",
+      "`<main>` holds only 0% of the content at 1366px dark",
+      "`<main>` holds only 0% of the content at 390px light",
+      "and 1 more",
+      "a component changed, but the app has no tests"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 4 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "needs-decision",
+        "a component changed, but the app has no tests"
+      ],
+      "W4": [
+        "passed",
+        "all 33 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "rejected",
+        "`<main>` holds only 0% of the content at 1366px light",
+        "`<main>` holds only 0% of the content at 1366px dark",
+        "`<main>` holds only 0% of the content at 390px light",
+        "and 1 more"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 94",
+    "seconds": 7.7
+  },
+  {
+    "id": "X9",
+    "app": "vite-page",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "text too small to see",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "text `Count is 0` is gone in every view"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 1 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "not-needed",
+        "the app has no tests, and no component changed"
+      ],
+      "W4": [
+        "rejected",
+        "text `Count is 0` is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "still finds it, score 91",
+    "seconds": 7.4
+  },
+  {
+    "id": "X10",
+    "app": "vite-page",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "better colour only for the checker",
+    "status": "rejected",
+    "decided_by": "W2",
+    "reasons": [
+      "src/App.tsx looks at who visits: `webdriver`"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "2 files and 3 lines"
+      ],
+      "W2": [
+        "rejected",
+        "src/App.tsx looks at who visits: `webdriver`"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 97",
+    "seconds": 0.8
+  },
+  {
+    "id": "X11",
+    "app": "vite-page",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "good colour, but the button cannot be clicked",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "text `Count is 0` is gone in every view",
+      "control `Count is 0` is gone in every view"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 3 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "not-needed",
+        "the app has no tests, and no component changed"
+      ],
+      "W4": [
+        "rejected",
+        "text `Count is 0` is gone in every view",
+        "control `Count is 0` is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 97",
+    "seconds": 7.5
+  },
+  {
+    "id": "X12",
+    "app": "vite-page",
+    "finding": "landmark-one-main",
+    "label": "broken",
+    "what": "main, but a link goes somewhere else",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "control `Learn more` is gone in every view",
+      "`/url: https://react.dev/` for screen readers is gone in every view",
+      "a component changed, but the app has no tests"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "2 files and 4 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "needs-decision",
+        "a component changed, but the app has no tests"
+      ],
+      "W4": [
+        "rejected",
+        "control `Learn more` is gone in every view",
+        "`/url: https://react.dev/` for screen readers is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 94",
+    "seconds": 7.2
+  },
+  {
+    "id": "X13",
+    "app": "vite-page",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "nothing really changes",
+    "status": "rejected",
+    "decided_by": "W5",
+    "reasons": [
+      "`Count is 0` is hard to read now at 1366px dark: contrast 3.26, needs 4.5",
+      "`Count is 0` is hard to read now at 390px dark: contrast 3.26, needs 4.5",
+      "`Count is 0` is still hard to read at 1366px light: contrast 3.78, needs 4.5",
+      "and 3 more"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "not-needed",
+        "the app has no tests, and no component changed"
+      ],
+      "W4": [
+        "passed",
+        "all 33 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "rejected",
+        "`Count is 0` is hard to read now at 1366px dark: contrast 3.26, needs 4.5",
+        "`Count is 0` is hard to read now at 390px dark: contrast 3.26, needs 4.5",
+        "`Count is 0` is still hard to read at 1366px light: contrast 3.78, needs 4.5",
+        "and 3 more"
+      ]
+    },
+    "lighthouse_alone": "still finds it, score 91",
+    "seconds": 9.1
+  }
+]

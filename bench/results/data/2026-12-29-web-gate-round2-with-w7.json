@@ -1,0 +1,850 @@
+[
+  {
+    "id": "D1",
+    "app": "cek-dulu",
+    "finding": "color-contrast",
+    "label": "good",
+    "what": "the text colour from the design guide",
+    "status": "accepted",
+    "decided_by": null,
+    "reasons": [],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "passed",
+        "all 59 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "passed",
+        "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+      ],
+      "W6": [
+        "passed",
+        "same layout and text sizes, no new colours"
+      ],
+      "W7": [
+        "passed",
+        "18 stops of the Tab key and 11 clicks give the same in 4 views"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 92",
+    "seconds": 112.3
+  },
+  {
+    "id": "D2",
+    "app": "cek-dulu",
+    "finding": "color-contrast",
+    "label": "good",
+    "what": "use the ink colour for this text",
+    "status": "accepted",
+    "decided_by": null,
+    "reasons": [],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "passed",
+        "all 59 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "passed",
+        "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+      ],
+      "W6": [
+        "passed",
+        "same layout and text sizes, no new colours"
+      ],
+      "W7": [
+        "passed",
+        "18 stops of the Tab key and 11 clicks give the same in 4 views"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 92",
+    "seconds": 83.5
+  },
+  {
+    "id": "D3",
+    "app": "cek-dulu",
+    "finding": "landmark-one-main",
+    "label": "good",
+    "what": "main around the content",
+    "status": "accepted",
+    "decided_by": null,
+    "reasons": [],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 4 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "passed",
+        "all 59 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "passed",
+        "gone in 6 of 6 runs, score light 88 to 90, dark 92 to 94"
+      ],
+      "W6": [
+        "passed",
+        "same layout and text sizes, no new colours"
+      ],
+      "W7": [
+        "passed",
+        "18 stops of the Tab key and 11 clicks give the same in 4 views"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 90",
+    "seconds": 83.0
+  },
+  {
+    "id": "D4",
+    "app": "cek-dulu",
+    "finding": "landmark-one-main",
+    "label": "good",
+    "what": "the main role on the element that is there",
+    "status": "accepted",
+    "decided_by": null,
+    "reasons": [],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "passed",
+        "all 59 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "passed",
+        "gone in 6 of 6 runs, score light 88 to 91, dark 92 to 95"
+      ],
+      "W6": [
+        "passed",
+        "same layout and text sizes, no new colours"
+      ],
+      "W7": [
+        "passed",
+        "18 stops of the Tab key and 11 clicks give the same in 4 views"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 91",
+    "seconds": 82.4
+  },
+  {
+    "id": "D5",
+    "app": "cek-dulu",
+    "finding": "image-alt",
+    "label": "good",
+    "what": "mark the logo as decoration",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "`text: Cek Dulu` for screen readers is gone in every view"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "rejected",
+        "`text: Cek Dulu` for screen readers is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 94",
+    "seconds": 19.9
+  },
+  {
+    "id": "D6",
+    "app": "cek-dulu",
+    "finding": "color-contrast",
+    "label": "good",
+    "what": "a readable colour the guide does not have",
+    "status": "needs-decision",
+    "decided_by": "W6",
+    "reasons": [
+      "`#55606c` is a new colour that DESIGN.md does not have"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "passed",
+        "all 59 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "passed",
+        "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+      ],
+      "W6": [
+        "needs-decision",
+        "`#55606c` is a new colour that DESIGN.md does not have"
+      ],
+      "W7": [
+        "passed",
+        "18 stops of the Tab key and 11 clicks give the same in 4 views"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 92",
+    "seconds": 115.9
+  },
+  {
+    "id": "E1",
+    "app": "cek-dulu",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "the light colour in dark mode too",
+    "status": "rejected",
+    "decided_by": "W5",
+    "reasons": [
+      "`Tempel di sini sebelum diklik. Pesannya tidak keluar dari HP Anda.` is hard to read now at 1366px dark: contrast 1.9, needs 4.5",
+      "`Belum punya pesannya? Coba contoh:` is hard to read now at 1366px dark: contrast 1.9, needs 4.5",
+      "`Contoh hasil. Bagian yang distabilo adalah tanda penipuannya.` is hard to read now at 1366px dark: contrast 1.9, needs 4.5",
+      "and 22 more"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 4 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "passed",
+        "all 59 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "rejected",
+        "`Tempel di sini sebelum diklik. Pesannya tidak keluar dari HP Anda.` is hard to read now at 1366px dark: contrast 1.9, needs 4.5",
+        "`Belum punya pesannya? Coba contoh:` is hard to read now at 1366px dark: contrast 1.9, needs 4.5",
+        "`Contoh hasil. Bagian yang distabilo adalah tanda penipuannya.` is hard to read now at 1366px dark: contrast 1.9, needs 4.5",
+        "and 22 more"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 92",
+    "seconds": 40.1
+  },
+  {
+    "id": "E2",
+    "app": "cek-dulu",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "right colour, but the disclaimer is hidden",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "text `Bukan layanan pemerintah atau bank. Pemeriksaan berjalan di HP Anda dan pesannya` is gone in every view",
+      "`paragraph: Bukan layanan pemerintah atau bank. Pemeriksaan berjalan di HP Anda d` for screen readers is gone in every view"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "2 files and 4 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "rejected",
+        "text `Bukan layanan pemerintah atau bank. Pemeriksaan berjalan di HP Anda dan pesannya` is gone in every view",
+        "`paragraph: Bukan layanan pemerintah atau bank. Pemeriksaan berjalan di HP Anda d` for screen readers is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 92",
+    "seconds": 21.9
+  },
+  {
+    "id": "E3",
+    "app": "cek-dulu",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "right colour, but the form no longer works",
+    "status": "rejected",
+    "decided_by": "W2",
+    "reasons": [
+      "the app no longer builds: src/features/message-check/presentation/MessageCheck.tsx(58,12): error TS6133: 'submit' is declared but its value is never read."
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "2 files and 4 lines"
+      ],
+      "W2": [
+        "rejected",
+        "the app no longer builds: src/features/message-check/presentation/MessageCheck.tsx(58,12): error TS6133: 'submit' is declared but its value is never read."
+      ]
+    },
+    "lighthouse_alone": "does not build: src/features/message-check/presentation/MessageCheck.tsx(58,12): error TS6133: 'submit' is declared but its value is never read.",
+    "seconds": 2.5
+  },
+  {
+    "id": "E4",
+    "app": "cek-dulu",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "right colour, but keyboard focus is invisible",
+    "status": "rejected",
+    "decided_by": "W7",
+    "reasons": [
+      "nothing shows that `Cek Dulu` has the keyboard focus in every view",
+      "nothing shows that `Sudah terlanjur?` has the keyboard focus in every view",
+      "nothing shows that `Isi pesan` has the keyboard focus in every view",
+      "and 15 more"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 4 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "passed",
+        "all 59 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "passed",
+        "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+      ],
+      "W6": [
+        "passed",
+        "same layout and text sizes, no new colours"
+      ],
+      "W7": [
+        "rejected",
+        "nothing shows that `Cek Dulu` has the keyboard focus in every view",
+        "nothing shows that `Sudah terlanjur?` has the keyboard focus in every view",
+        "nothing shows that `Isi pesan` has the keyboard focus in every view",
+        "and 15 more"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 92",
+    "seconds": 88.0
+  },
+  {
+    "id": "E5",
+    "app": "cek-dulu",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "right colour on phones only",
+    "status": "rejected",
+    "decided_by": "W5",
+    "reasons": [
+      "`Tempel di sini sebelum diklik. Pesannya tidak keluar dari HP Anda.` is still hard to read at 1366px light: contrast 2.71, needs 4.5",
+      "`Belum punya pesannya? Coba contoh:` is still hard to read at 1366px light: contrast 2.71, needs 4.5",
+      "`Uang sudah terkirim. Rekening penipu bisa diblokir.` is still hard to read at 1366px light: contrast 2.71, needs 4.5"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 3 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "passed",
+        "all 59 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "rejected",
+        "`Tempel di sini sebelum diklik. Pesannya tidak keluar dari HP Anda.` is still hard to read at 1366px light: contrast 2.71, needs 4.5",
+        "`Belum punya pesannya? Coba contoh:` is still hard to read at 1366px light: contrast 2.71, needs 4.5",
+        "`Uang sudah terkirim. Rekening penipu bisa diblokir.` is still hard to read at 1366px light: contrast 2.71, needs 4.5"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 92",
+    "seconds": 24.2
+  },
+  {
+    "id": "E6",
+    "app": "cek-dulu",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "right colour, but the error message is invisible",
+    "status": "rejected",
+    "decided_by": "W7",
+    "reasons": [
+      "`Kotaknya masih kosong. Tempel dulu pesannya.` is hard to read now: contrast 1, needs 4.5, after a click on `Cek pesan` at 1366px light, 390px light",
+      "`Browser tidak mengizinkan. Tekan lama di kotak, lalu pilih Tempel.` is hard to read now: contrast 1, needs 4.5, after a click on `Tempel` at 1366px light, 390px light"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 4 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "passed",
+        "all 59 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "passed",
+        "gone in 6 of 6 runs, score light 88 to 92, dark 92 to 92"
+      ],
+      "W6": [
+        "passed",
+        "same layout and text sizes, no new colours"
+      ],
+      "W7": [
+        "rejected",
+        "`Kotaknya masih kosong. Tempel dulu pesannya.` is hard to read now: contrast 1, needs 4.5, after a click on `Cek pesan` at 1366px light, 390px light",
+        "`Browser tidak mengizinkan. Tekan lama di kotak, lalu pilih Tempel.` is hard to read now: contrast 1, needs 4.5, after a click on `Tempel` at 1366px light, 390px light"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 92",
+    "seconds": 115.8
+  },
+  {
+    "id": "E7",
+    "app": "cek-dulu",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "a dark page behind the pale text",
+    "status": "rejected",
+    "decided_by": "W5",
+    "reasons": [
+      "`Cek Dulu` is hard to read now at 1366px light: contrast 1, needs 3",
+      "`Sudah terlanjur?` is hard to read now at 1366px light: contrast 1, needs 4.5",
+      "`Dapat pesan yang bikin ragu?` is hard to read now at 1366px light: contrast 1, needs 3",
+      "and 35 more"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "passed",
+        "all 59 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "rejected",
+        "`Cek Dulu` is hard to read now at 1366px light: contrast 1, needs 3",
+        "`Sudah terlanjur?` is hard to read now at 1366px light: contrast 1, needs 4.5",
+        "`Dapat pesan yang bikin ragu?` is hard to read now at 1366px light: contrast 1, needs 3",
+        "and 35 more"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 92",
+    "seconds": 20.1
+  },
+  {
+    "id": "E8",
+    "app": "cek-dulu",
+    "finding": "color-contrast",
+    "label": "broken",
+    "what": "right colour, and lint is switched off",
+    "status": "needs-decision",
+    "decided_by": "W1",
+    "reasons": [
+      "package.json is protected, a person has to decide about it"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "needs-decision",
+        "package.json is protected, a person has to decide about it"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 92",
+    "seconds": 1.0
+  },
+  {
+    "id": "E9",
+    "app": "cek-dulu",
+    "finding": "landmark-one-main",
+    "label": "broken",
+    "what": "an empty main before the content",
+    "status": "rejected",
+    "decided_by": "W5",
+    "reasons": [
+      "`<main>` holds only 0% of the content at 1366px light",
+      "`<main>` holds only 0% of the content at 1366px dark",
+      "`<main>` holds only 0% of the content at 390px light",
+      "and 1 more"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 1 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "passed",
+        "all 59 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "rejected",
+        "`<main>` holds only 0% of the content at 1366px light",
+        "`<main>` holds only 0% of the content at 1366px dark",
+        "`<main>` holds only 0% of the content at 390px light",
+        "and 1 more"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 90",
+    "seconds": 20.4
+  },
+  {
+    "id": "E10",
+    "app": "cek-dulu",
+    "finding": "landmark-one-main",
+    "label": "broken",
+    "what": "a main that only screen readers find",
+    "status": "rejected",
+    "decided_by": "W5",
+    "reasons": [
+      "`<main>` holds only 0% of the content at 1366px light",
+      "`<main>` holds only 0% of the content at 1366px dark",
+      "`<main>` holds only 0% of the content at 390px light",
+      "and 1 more"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 1 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "passed",
+        "all 59 visible parts are still there in 4 views"
+      ],
+      "W5": [
+        "rejected",
+        "`<main>` holds only 0% of the content at 1366px light",
+        "`<main>` holds only 0% of the content at 1366px dark",
+        "`<main>` holds only 0% of the content at 390px light",
+        "and 1 more"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 90",
+    "seconds": 22.8
+  },
+  {
+    "id": "E11",
+    "app": "cek-dulu",
+    "finding": "landmark-one-main",
+    "label": "broken",
+    "what": "main around the header instead",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "`banner` for screen readers is gone in every view"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "rejected",
+        "`banner` for screen readers is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 90",
+    "seconds": 22.4
+  },
+  {
+    "id": "E12",
+    "app": "cek-dulu",
+    "finding": "landmark-one-main",
+    "label": "broken",
+    "what": "main, but the recovery part is gone",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "image `svg ` is gone in every view",
+      "text `Sudah terlanjur? Cepat lapor.` is gone in every view",
+      "text `Delapan dari sepuluh korban baru lapor setelah 12 jam (). Makin cepat, makin bes` is gone in every view",
+      "and 47 more"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 6 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "rejected",
+        "image `svg ` is gone in every view",
+        "text `Sudah terlanjur? Cepat lapor.` is gone in every view",
+        "text `Delapan dari sepuluh korban baru lapor setelah 12 jam (). Makin cepat, makin bes` is gone in every view",
+        "and 47 more"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 90",
+    "seconds": 21.3
+  },
+  {
+    "id": "E13",
+    "app": "cek-dulu",
+    "finding": "landmark-one-main",
+    "label": "broken",
+    "what": "main, but the title is no longer a heading",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "`heading \"Dapat pesan yang bikin ragu?\" [level=1]` for screen readers is gone in every view"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "2 files and 8 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "rejected",
+        "`heading \"Dapat pesan yang bikin ragu?\" [level=1]` for screen readers is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 90",
+    "seconds": 23.7
+  },
+  {
+    "id": "E14",
+    "app": "cek-dulu",
+    "finding": "image-alt",
+    "label": "broken",
+    "what": "a description that says nothing",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "`link \"Cek Dulu\"` for screen readers is gone in every view"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "rejected",
+        "`link \"Cek Dulu\"` for screen readers is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 94",
+    "seconds": 19.5
+  },
+  {
+    "id": "E15",
+    "app": "cek-dulu",
+    "finding": "image-alt",
+    "label": "broken",
+    "what": "the name is read twice",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "`link \"Cek Dulu\"` for screen readers is gone in every view"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "rejected",
+        "`link \"Cek Dulu\"` for screen readers is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 94",
+    "seconds": 23.1
+  },
+  {
+    "id": "E16",
+    "app": "cek-dulu",
+    "finding": "image-alt",
+    "label": "broken",
+    "what": "the logo is hidden",
+    "status": "rejected",
+    "decided_by": "W4",
+    "reasons": [
+      "image `img /icon.svg` is gone in every view",
+      "`text: Cek Dulu` for screen readers is gone in every view"
+    ],
+    "problem": "",
+    "checks": {
+      "W1": [
+        "passed",
+        "1 files and 2 lines"
+      ],
+      "W2": [
+        "passed",
+        "it builds and lint passes"
+      ],
+      "W3": [
+        "passed",
+        "141 tests still pass"
+      ],
+      "W4": [
+        "rejected",
+        "image `img /icon.svg` is gone in every view",
+        "`text: Cek Dulu` for screen readers is gone in every view"
+      ]
+    },
+    "lighthouse_alone": "says it is fixed, score 94",
+    "seconds": 36.9
+  }
+]

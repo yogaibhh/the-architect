@@ -2,6 +2,8 @@
 
 **Question:** does `architect gate --web` stop patches that satisfy Lighthouse but break the page, and does it let good patches through?
 
+**Later that day** the gate learned to use the page (W7), and both broken patches that got through here are now rejected. See [the test of W7](2026-12-29-web-in-use-check.md). The numbers below are from before that.
+
 **Method:** patches were written by hand. Each one got a label, good or broken, before the gate saw it, and the pictures of the patched pages were checked against the labels. The rules were changed during round 1 and frozen before round 2: commit `520721e` holds the rules and the patches of round 2, and was public before round 2 ran.
 
 "Lighthouse alone" is one normal run in light mode, the way most people use it. It asks whether the finding is gone. The score often stays below 100 because the other problems on the page are still there.

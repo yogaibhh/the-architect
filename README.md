@@ -89,18 +89,22 @@ Add `--app` when nothing outside the repo uses its public names. For `gate`, the
 
 ## How accurate is it
 
-Every patch got its label, good or broken, before the gate saw it. The rules were frozen first, and the projects were new to them.
+Every patch got its label, good or broken, before the gate saw it, and the rules were frozen first.
 
 | Patches | Accepted | Needs a person | Rejected |
 |---|---|---|---|
-| Web, 16 broken | **2** | 1 | 13 |
-| Web, 6 good | 4 | 1 | 1 |
+| Web, 17 broken | **4** | 0 | 13 |
+| Web, 7 good | 7 | 0 | 0 |
 | Python, 13 broken | **0** | 2 | 11 |
 | Python, 11 good | 7 | 3 | 1 |
 
-Lighthouse alone called 15 of the 16 broken web patches fixed. Two of them also got past the gate: one hid the outline that shows where the keyboard is, the other hid an error message. Both only show up while someone uses the app, and the gate looks at the page as it loads.
+Lighthouse alone called all 17 broken web patches fixed. The four that also got past the gate need more than one click, a scroll, a few seconds or a screen reader to notice.
 
-These are small samples, and the patches and the gate have the same author. The full lists, with what went wrong on the way: [web gate](bench/results/2026-12-29-web-gate-check.md), [Python gate](bench/results/2026-12-29-gate-check.md), [Python scan](bench/results/2026-12-25-scan-check.md).
+The web numbers are from a second run. In the first one, a bug in the gate opened some pages half loaded, and 4 of the 7 good patches were rejected for it. The bug is fixed and the rules stayed the same, but a repeat is weaker proof than a first try.
+
+An earlier web test, before the gate used the page (W7), let 2 of 16 broken patches through.
+
+These are small samples, and the patches and the gate have the same author. The full lists, with what went wrong on the way: [web gate in use](bench/results/2026-12-29-web-in-use-check.md), [web gate, first test](bench/results/2026-12-29-web-gate-check.md), [Python gate](bench/results/2026-12-29-gate-check.md), [Python scan](bench/results/2026-12-25-scan-check.md).
 
 ## Safety
 
@@ -112,7 +116,8 @@ They work on temporary copies, without your `.env` files, tokens or home folder 
 
 - [x] Find problems in Python code and web apps
 - [x] Judge a patch for both
-- [ ] Check what appears while someone uses a page, such as keyboard focus and error messages
+- [x] Check what appears while someone uses a page, such as keyboard focus and error messages
+- [ ] Look further than one click: scrolling, messages that vanish, and how a field and its error belong together
 - [ ] Let an AI write the patch, with the gate's reasons as feedback
 - [ ] Compare it with a plain coding agent on the same tasks
 - [ ] Run it from [web-preflight](https://github.com/yogaibhh/web-preflight), the pack whose Lighthouse findings started the web part

@@ -157,7 +157,9 @@ Clone bersih tidak membawa `node_modules`, jadi `npm ci` dijalankan di sana. Itu
 
 **Usulan urutan:** 0, A, B, baru kembali ke tahap 3 SPEC (Python). Hasil jalur web kelihatan di layar, jadi gampang didemokan, dan pemakainya bisa datang dari web-preflight. Mesin `run` yang dibuat di tahap B dipakai lagi untuk Python. Konsekuensinya, pilot Python mundur dan gate web harus dibuat dulu, sedangkan gate Python sudah ada.
 
-**Hasil tahap A.** Di Cek Dulu, yang belum pernah dilihat aturannya, 4 dari 6 patch benar diterima dan 14 dari 16 patch rusak tidak lolos. Dua yang lolos menyembunyikan fokus keyboard dan pesan error. Dua-duanya baru muncul saat app dipakai, sedangkan gate hanya melihat halaman saat baru dibuka. Lubang ini sebaiknya ditutup sebelum tahap B.
+**Hasil tahap A.** Di Cek Dulu, yang belum pernah dilihat aturannya, 4 dari 6 patch benar diterima dan 14 dari 16 patch rusak tidak lolos. Dua yang lolos menyembunyikan fokus keyboard dan pesan error. Dua-duanya baru muncul saat app dipakai, sedangkan gate waktu itu hanya melihat halaman saat baru dibuka.
+
+**Lubang itu sudah ditutup dengan W7.** Di 24 patch baru, 7 dari 7 patch benar diterima dan 13 dari 17 patch rusak ditolak. Angka ini dari ujian kedua. Di ujian pertama, 4 patch benar ikut ditolak karena halamannya terbuka setengah jadi, dan bug itu sudah diperbaiki tanpa mengubah aturannya. Empat patch rusak yang masih lolos baru kelihatan setelah dua klik, setelah beberapa detik, saat menggulir, atau lewat pembaca layar. [Hasil lengkapnya](bench/results/2026-12-29-web-in-use-check.md).
 
 ## 11. Risiko
 
